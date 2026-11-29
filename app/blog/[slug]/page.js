@@ -77,18 +77,24 @@ export default async function Guide({ params }) {
     ? {
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        mainEntity: g.faqs.map(([question, answer]) => ({
-          "@type": "Question",
-          name: question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: answer,
-          },
-        })),
+        mainEntity: g.faqs.map((faq) => {
+          const question = Array.isArray(faq) ? faq[0] : faq.question;
+          const answer = Array.isArray(faq) ? faq[1] : faq.answer;
+          return {
+            "@type": "Question",
+            name: question,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: answer,
+            },
+          };
+        }),
       }
     : null;
 
   const isWideGuideThumbnail = [
+    "astrophotography-night-sky-ai-photography-prompts",
+    "food-gastronomy-ai-photography-prompts",
     "wildlife-nature-action-ai-photography-prompts",
     "high-fashion-editorial-runway-ai-photography-prompts",
     "architectural-luxury-interior-ai-photography-prompts",
@@ -166,24 +172,45 @@ export default async function Guide({ params }) {
           sizes="(max-width: 800px) 100vw, 800px"
         />
       </div>
-      {g.intro?.map((paragraph) => (
-        <p key={paragraph}>{paragraph}</p>
-      ))}
-      {g.sections.map(([h, p]) => (
-        <section key={h}>
-          <h2>{h}</h2>
-          <p>{p}</p>
-        </section>
-      ))}
+      {typeof g.intro === "string"
+        ? <p>{g.intro}</p>
+        : g.intro?.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+      {g.sections.map((section) => {
+        const heading = Array.isArray(section) ? section[0] : section.heading;
+        const content = Array.isArray(section) ? section[1] : section.content;
+        const prompts = Array.isArray(section) ? null : section.prompts;
+        return (
+          <section key={heading}>
+            <h2>{heading}</h2>
+            <p>{content}</p>
+            {prompts?.length ? (
+              <div className="guide-prompts">
+                {prompts.map((p) => (
+                  <div key={p.label} className="guide-prompt-block">
+                    <h3>{p.label}</h3>
+                    <blockquote>{p.text}</blockquote>
+                  </div>
+                ))}
+              </div>
+            ) : null}
+          </section>
+        );
+      })}
       {g.faqs?.length ? (
         <section>
           <h2>Frequently Asked Questions</h2>
-          {g.faqs.map(([question, answer]) => (
-            <div key={question}>
-              <h3>{question}</h3>
-              <p>{answer}</p>
-            </div>
-          ))}
+          {g.faqs.map((faq) => {
+            const question = Array.isArray(faq) ? faq[0] : faq.question;
+            const answer = Array.isArray(faq) ? faq[1] : faq.answer;
+            return (
+              <div key={question}>
+                <h3>{question}</h3>
+                <p>{answer}</p>
+              </div>
+            );
+          })}
         </section>
       ) : null}
       <div className="prose-cta">

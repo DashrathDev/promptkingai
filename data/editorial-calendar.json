@@ -133,5 +133,23 @@
     "status": "published",
     "targetDate": "Day 9 - 6:30 PM",
     "keywords": ["wildlife photography ai prompt", "animal macro photo prompt", "super telephoto lens midjourney", "action wildlife ai photo"]
+  },
+  {
+    "id": 16,
+    "title": "Food & Gastronomy AI Photography Prompts: Hero Shots, Steam Effects, Moody Restaurant Lighting & Flat Lay Styling",
+    "slug": "food-gastronomy-ai-photography-prompts",
+    "category": "Food & Commercial",
+    "status": "published",
+    "targetDate": "Day 10 - 11:00 AM",
+    "keywords": ["food photography ai prompt", "gastronomy photo prompt", "flat lay food midjourney", "steam effect food prompt"]
+  },
+  {
+    "id": 17,
+    "title": "Astrophotography & Night Sky AI Photography Prompts: Milky Way, Star Trails, Aurora & Deep Space",
+    "slug": "astrophotography-night-sky-ai-photography-prompts",
+    "category": "Astrophotography & Night",
+    "status": "published",
+    "targetDate": "Day 10 - 6:30 PM",
+    "keywords": ["astrophotography ai prompt", "milky way photo prompt", "aurora borealis ai prompt", "night sky midjourney prompt"]
   }
 ]

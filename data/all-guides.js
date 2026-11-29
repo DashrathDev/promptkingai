@@ -18,8 +18,12 @@ import { commercialProductEcommerceGuide } from "@/data/commercial-product-ecomm
 import { indianBridalWeddingGuide } from "@/data/indian-bridal-wedding-guide";
 import { automotiveSupercarGuide } from "@/data/automotive-supercar-photography-guide";
 import { architecturalLuxuryInteriorGuide } from "@/data/architectural-luxury-interior-guide";
+import { astrophotographyGuide } from "@/data/astrophotography-night-sky-ai-photography-prompts";
+import { foodGastronomyGuide } from "@/data/food-gastronomy-ai-photography-prompts";
 
 export const allGuides = [
+  astrophotographyGuide,
+  foodGastronomyGuide,
   wildlifeNatureActionPhotographyGuide,
   highFashionEditorialRunwayGuide,
   architecturalLuxuryInteriorGuide,
