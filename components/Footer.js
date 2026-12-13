@@ -1,127 +1,124 @@
 import Link from "next/link";
+import {
+  ArrowUp,
+  ArrowUpRight,
+  BookOpen,
+  Compass,
+  Images,
+  Info,
+  Mail,
+  Play,
+} from "lucide-react";
 import Brand from "./Brand";
+import FooterGroup from "./FooterGroup";
 import { PLAY_STORE_URL } from "@/lib/site";
-import { Mail, ArrowUpRight, Heart } from "lucide-react";
+import styles from "./footer.module.css";
 
-const footerSections = [
+const groups = [
   {
-    title: "Popular Styles",
+    title: "Explore",
+    icon: Compass,
     links: [
-      ["Trending Prompts", "/category/trending"],
-      ["Festival Specials", "/category/festival"],
-      ["Romantic Couple", "/category/couple"],
-      ["Girls Portraits", "/category/girls"],
-      ["All Categories", "/categories"],
-      ["Latest Additions", "/latest"],
+      ["All prompts", "/explore"],
+      ["Latest prompts", "/latest"],
+      ["Trending now", "/category/trending"],
+      ["All categories", "/categories"],
     ],
   },
   {
-    title: "Guides & Learning",
+    title: "Photo styles",
+    icon: Images,
     links: [
-      ["AI Photo Guides", "/blog"],
-      ["Camera Angles & Framing", "/blog/ai-photo-prompt-camera-angles-framing"],
-      ["Cinematic Lighting Ideas", "/blog/cinematic-portrait-prompt-ideas"],
-      ["How to Use AI Prompts", "/blog/how-to-use-ai-photo-prompts"],
-      ["Frequently Asked Questions", "/faq"],
-      ["Explore All Prompts", "/explore"],
+      ["Festivals", "/category/festival"],
+      ["Couples", "/category/couple"],
+      ["Girls’ portraits", "/category/girls"],
+      ["Posters", "/category/poster"],
     ],
   },
   {
-    title: "Company & Trust",
+    title: "Guides",
+    icon: BookOpen,
     links: [
-      ["About Us", "/about"],
-      ["Editorial Policy", "/editorial-policy"],
-      ["Contact Support", "/contact"],
-      ["DMCA / Copyright", "/dmca"],
-      ["Google Play App", PLAY_STORE_URL],
+      ["All photo guides", "/blog"],
+      ["Using prompts", "/blog/how-to-use-ai-photo-prompts"],
+      ["Camera angles", "/blog/ai-photo-prompt-camera-angles-framing"],
+      ["Cinematic lighting", "/blog/cinematic-portrait-prompt-ideas"],
     ],
   },
   {
-    title: "Legal & Policies",
+    title: "About & help",
+    icon: Info,
     links: [
-      ["Privacy Policy", "/privacy-policy"],
-      ["Terms & Conditions", "/terms"],
-      ["Disclaimer", "/disclaimer"],
-      ["Cookie Policy", "/cookie-policy"],
+      ["About us", "/about"],
+      ["Editorial policy", "/editorial-policy"],
+      ["FAQs", "/faq"],
+      ["Contact us", "/contact"],
     ],
   },
 ];
 
 export default function Footer() {
   return (
-    <footer className="footer">
-      {/* Main Grid */}
-      <div className="container footer-grid">
-        {/* Brand & Mission Column */}
-        <div className="footer-brand-col">
-          <Brand />
-          <p className="footer-bio">
-            Discover photo prompts, explore visual references and learn how to adapt each composition to your own images.
-          </p>
-          <div className="footer-contact-box">
-            <a href="mailto:contact@promptkingai.com" className="footer-email-link">
-              <Mail size={16} />
-              <span>contact@promptkingai.com</span>
+    <footer id="footer" className={styles.footer}>
+      <div className="container">
+        <div className={styles.main}>
+          <div className={styles.identity}>
+            <Brand />
+            <p>
+              AI photo prompts and practical guides for lighting, framing and
+              styling your shots.
+            </p>
+            <a className={styles.email} href="mailto:contact@promptkingai.com">
+              <Mail size={16} aria-hidden="true" />
+              contact@promptkingai.com
             </a>
-            <a href={PLAY_STORE_URL} className="footer-app-cta" target="_blank" rel="noopener noreferrer">
-              <span>Get Android App</span>
-              <ArrowUpRight size={16} />
+            <a
+              className={styles.store}
+              href={PLAY_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Play size={16} fill="currentColor" aria-hidden="true" />
+              Get it on Google Play
+              <ArrowUpRight size={16} aria-hidden="true" />
             </a>
           </div>
-        </div>
-
-        {/* Links Columns */}
-        <div className="footer-nav-columns">
-          {footerSections.map((section) => (
-            <div key={section.title} className="footer-col">
-              <h3 className="footer-heading">{section.title}</h3>
-              <ul className="footer-links">
-                {section.links.map(([title, url]) => (
-                  <li key={title}>
-                    <Link
-                      href={url}
-                      {...(url.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    >
-                      {title}
-                    </Link>
+          <nav aria-label="Footer navigation" className={styles.groups}>
+            {groups.map(({ title, icon: Icon, links }) => (
+              <FooterGroup
+                key={title}
+                title={title}
+                icon={<Icon size={19} aria-hidden="true" />}
+              >
+                {links.map(([label, href]) => (
+                  <li key={href}>
+                    <Link href={href}>{label}</Link>
                   </li>
                 ))}
-              </ul>
-            </div>
-          ))}
+              </FooterGroup>
+            ))}
+          </nav>
         </div>
-      </div>
-
-      {/* Compliance & E-E-A-T Disclaimer Banner */}
-      <div className="container footer-disclaimer-wrap">
-        <div className="footer-disclaimer-card">
-          <p className="footer-disclaimer-text">
-            <strong>Disclaimer:</strong> Prompt King is an independent creative prompt catalog and educational resource. All prompts and style directions are created for artistic experimentation with compatible generative AI tools (such as Google Gemini, Midjourney, Flux.1, and ChatGPT). Prompt King is not affiliated with or endorsed by Midjourney Inc., Google LLC, Black Forest Labs, or OpenAI. All third-party trademarks and logos belong to their respective owners.
+        <div className={styles.bottom}>
+          <p>
+            © {new Date().getFullYear()} Prompt King{" "}
+            <span> Curated by Dashrath in Karnataka, India</span>
           </p>
-          <p className="footer-author-text">
-            Curated with editorial integrity by <strong>Dashrath (Creative Lead)</strong> &bull; Based in Karnataka, India.
-          </p>
-        </div>
-      </div>
-
-      {/* Bottom Bar */}
-      <div className="footer-bottom-wrap">
-        <div className="container footer-bottom">
-          <p className="footer-copyright">
-            &copy; {new Date().getFullYear()} <strong>Prompt King</strong>. All rights reserved.
-          </p>
-          <div className="footer-legal-quick">
+          <nav aria-label="Legal" className={styles.legal}>
             <Link href="/privacy-policy">Privacy</Link>
-            <span className="footer-dot">&bull;</span>
             <Link href="/terms">Terms</Link>
-            <span className="footer-dot">&bull;</span>
+            <Link href="/cookie-policy">Cookies</Link>
             <Link href="/disclaimer">Disclaimer</Link>
-            <span className="footer-dot">&bull;</span>
-            <Link href="/contact">Contact</Link>
-          </div>
-          <p className="footer-love">
-            Made with <Heart size={13} className="heart-icon" /> for creators worldwide
-          </p>
+            <Link href="/dmca">DMCA</Link>
+          </nav>
+          <a
+            href="#top"
+            aria-label="Back to top"
+            title="Back to top"
+            className={styles.up}
+          >
+            <ArrowUp size={19} aria-hidden="true" />
+          </a>
         </div>
       </div>
     </footer>

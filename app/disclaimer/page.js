@@ -101,6 +101,11 @@ export default function Page() {
           third-party AI tools. Prompt King does not own, operate, or control
           those independent services.
         </p>
+        <p>
+          Prompt King is independent and has no affiliation with or endorsement
+          from Google, Midjourney, Black Forest Labs or OpenAI. Third-party
+          trademarks and logos belong to their respective owners.
+        </p>
         <p>We do not guarantee:</p>
         <ul>
           <li>Availability of any third-party AI platform</li>
