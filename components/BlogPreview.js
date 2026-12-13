@@ -21,7 +21,7 @@ export default function BlogPreview({ limit }) {
               <div className="blog-image">
                 <Image
                   src={guideImage}
-                  alt={`Portrait style reference for ${g.title}`}
+                  alt={`Style reference for ${g.title}`}
                   fill
                   sizes="(max-width: 639px) 480px, (max-width: 1023px) 400px, 360px"
                 />

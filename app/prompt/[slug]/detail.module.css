@@ -1,0 +1,158 @@
+.page {
+  padding-block: 22px 50px;
+}
+.trail,
+.guide {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--purple);
+  font-size: 14px;
+  font-weight: 600;
+}
+.trail a:hover,
+.guide:hover {
+  text-decoration: underline;
+}
+.page h1 {
+  font-size: clamp(27px, 3.2vw, 45px);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  margin: 14px 0 22px;
+  max-width: 990px;
+  text-wrap: balance;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  align-items: start;
+  gap: clamp(24px, 4vw, 58px);
+}
+.photo {
+  position: sticky;
+  top: 95px;
+  min-width: 0;
+}
+.body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.body :global(.prompt-card-wrapper) {
+  margin: 0;
+}
+.body :global(.prompt-card-header) {
+  padding: 12px 17px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.body :global(.prompt-card-title) {
+  letter-spacing: 0.8px;
+}
+.body :global(.copy-main-btn) {
+  padding: 11px 17px;
+  min-height: 44px;
+  font-size: 14px;
+}
+.body :global(.copy-status) {
+  margin: 0;
+}
+.body :global(.copy-status):not(:empty) {
+  color: var(--deep);
+  padding-top: 6px;
+}
+.body :global(.prompt-text) {
+  padding: 17px 20px;
+  line-height: 1.7;
+}
+.body :global(.prompt-expand-btn) {
+  min-height: 42px;
+}
+.body :global(.spec-tag) {
+  font-size: 13px;
+  line-height: 1.5;
+  max-width: 100%;
+}
+.body :global(.prompt-specs-row) {
+  padding: 13px 16px;
+}
+.body section {
+  margin: 29px 0;
+}
+.body h2 {
+  font-size: 23px;
+  letter-spacing: -0.025em;
+  margin: 0 0 12px;
+}
+.body p,
+.body li {
+  font-size: 16px;
+  color: #4c4058;
+  line-height: 1.75;
+}
+.body ul {
+  padding-left: 20px;
+  list-style: disc;
+}
+.body li {
+  margin: 8px 0;
+}
+.body li::marker {
+  color: var(--purple);
+}
+.body summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 13px 0;
+}
+.body summary::marker {
+  color: var(--purple);
+}
+.fix {
+  border-bottom: 1px solid var(--border);
+}
+.fix p {
+  margin: 0 0 14px;
+}
+.negative {
+  padding: 0 16px;
+  background: var(--wash);
+  border-radius: 12px;
+  margin-top: 14px;
+}
+.negative small {
+  display: block;
+  padding: 10px 0 18px;
+}
+.guide {
+  font-size: 16px;
+  background: #f6f2fb;
+  border-radius: 12px;
+  padding: 16px;
+  gap: 12px;
+}
+.guide svg {
+  flex: none;
+}
+@media (max-width: 819px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  .photo {
+    position: static;
+  }
+  .page {
+    padding-top: 15px;
+  }
+  .page h1 {
+    margin: 9px 0 16px;
+  }
+  .body :global(.prompt-text-container.collapsed) {
+    max-height: 175px;
+  }
+}
+@media (max-height: 680px) {
+  .photo {
+    position: static;
+  }
+}

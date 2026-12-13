@@ -201,7 +201,7 @@ export const astrophotographyGuide = {
     },
     {
       question: "Which AI platform is best for astrophotography prompts?",
-      answer: "Midjourney v6 with --style raw is best for realistic Milky Way and landscape astrophotography (use --ar 16:9 for wallpaper format). Flux.1 Dev produces the best deep space nebula and galaxy imagery. Gemini Imagen 3 handles aurora borealis and atmospheric moonlit landscapes beautifully. DALL-E 3 is weakest for astrophotography but handles illustrated and artistic interpretations of space well."
+      answer: "Midjourney v6 with --style raw is best for realistic Milky Way and landscape astrophotography (use --ar 16:9 for wallpaper format). Flux.1 Dev produces the best deep space nebula and galaxy imagery. Gemini Imagen 3 handles aurora borealis and atmospheric moonlit landscapes beautifully. Compare small stars and clouds at the same magnification."
     }
   ]
 };

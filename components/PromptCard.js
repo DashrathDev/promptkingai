@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "./PromptImage";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 export default function PromptCard({ prompt, priority = false }) {

@@ -165,7 +165,7 @@ export const foodGastronomyGuide = {
     },
     {
       heading: "9. Platform-Specific Optimization Tips",
-      content: "Different AI platforms handle food photography differently. **Midjourney v6** excels at texture and bokeh — add '--style raw' and '--ar 4:5' for Instagram-perfect food shots. **Flux.1 Dev** is better for photorealism and consistent lighting — great for commercial product food shots. **Gemini Imagen 3** handles steam and atmospheric effects beautifully. **DALL-E 3 (ChatGPT)** responds best to descriptive storytelling prompts rather than technical camera specs.",
+      content: "Different AI platforms handle food photography differently. **Midjourney v6** excels at texture and bokeh — add '--style raw' and '--ar 4:5' for Instagram-perfect food shots. **Flux.1 Dev** is better for photorealism and consistent lighting — great for commercial product food shots. **Gemini Imagen 3** handles steam and atmospheric effects beautifully. For a narrative scene, describe the table and surrounding diners as well as the food.",
       prompts: [
         {
           label: "Midjourney Optimized (Instagram 4:5)",
@@ -201,7 +201,7 @@ export const foodGastronomyGuide = {
     },
     {
       question: "Which AI model is best for food photography prompts?",
-      answer: "Midjourney v6 is best for overall aesthetic quality and bokeh in food photos (use --style raw --ar 4:5 for Instagram). Flux.1 Dev produces the most photorealistic commercial food shots with consistent lighting. Gemini Imagen 3 excels at steam, atmosphere, and lifestyle food photography. DALL-E 3 handles creative and storytelling food concepts best. Test your prompt on multiple models for the best results."
+      answer: "Midjourney v6 is best for overall aesthetic quality and bokeh in food photos (use --style raw --ar 4:5 for Instagram). Flux.1 Dev produces the most photorealistic commercial food shots with consistent lighting. Gemini Imagen 3 excels at steam, atmosphere, and lifestyle food photography. Compare a wide dining scene with a close-up before selecting your crop. Test your prompt on multiple models for the best results."
     }
   ]
 };

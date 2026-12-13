@@ -4,7 +4,7 @@ import { categories } from "@/data/categories";
 import { allGuides as guides } from "@/data/all-guides";
 
 export default async function sitemap() {
-  const generatedAt = new Date();
+
   const paths = [
     "",
     "/explore",
@@ -34,7 +34,7 @@ export default async function sitemap() {
 
     return {
       url: `${SITE_URL}${path}`,
-      lastModified: generatedAt,
+
       changeFrequency: isPolicy ? "yearly" : "weekly",
       priority: path === "" ? 1 : path.startsWith("/prompt") ? 0.8 : 0.6,
     };

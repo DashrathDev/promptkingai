@@ -1,290 +1,130 @@
 import Link from "next/link";
-import Image from "next/image";
-import { notFound } from "next/navigation";
-import {
-  ArrowLeft,
-  ArrowUpRight,
-  Camera,
-  Scan,
-  SlidersHorizontal,
-  ClipboardList,
-  LockKeyhole,
-  Sparkles,
-} from "lucide-react";
+import { notFound, permanentRedirect } from "next/navigation";
+import { ChevronRight, BookOpen } from "lucide-react";
 import { getPrompt, getRelatedPrompts } from "@/lib/prompt-service";
-import { seo, PLAY_STORE_URL, SITE_URL } from "@/lib/site";
-import { categories } from "@/data/categories";
-import CopyPrompt from "@/components/CopyPrompt";
+import { seo, SITE_URL } from "@/lib/site";
 import ExpandablePrompt from "@/components/ExpandablePrompt";
-import FAQ from "@/components/FAQ";
+import ReferencePhoto from "@/components/ReferencePhoto";
 import AppDownloadCTA from "@/components/AppDownloadCTA";
 import RelatedPrompts from "@/components/RelatedPrompts";
-
-function safeJsonLd(value) {
-  return JSON.stringify(value).replace(/</g, "\\u003c");
-}
+import { guideFor, fixesFor } from "@/lib/creative-notes";
+import AdScript from "@/components/AdScript";
+import styles from "./detail.module.css";
 
 export async function generateMetadata({ params }) {
   const p = await getPrompt((await params).slug);
   if (!p) return { title: "Prompt not found", robots: { index: false } };
-  const meta = seo(p.title, p.metaDescription, `/prompt/${p.slug}`, p.image);
-  return p.indexable ? meta : { ...meta, robots: { index: false, follow: true } };
+  const meta = seo(p.title, p.metaDescription, "/prompt/" + p.slug, p.image);
+  return p.indexable
+    ? meta
+    : { ...meta, robots: { index: false, follow: true } };
 }
 
 export default async function PromptPage({ params }) {
-  const p = await getPrompt((await params).slug);
+  const { slug } = await params;
+  const p = await getPrompt(slug);
   if (!p) notFound();
-
+  if (slug !== p.slug) permanentRedirect("/prompt/" + p.slug);
   const related = await getRelatedPrompts(p);
-  const cat = categories.find((c) => c.slug === p.category);
-  const categoryName = cat?.name || p.categoryName;
-  const faq = [
-    [
-      "What type of image does this prompt create?",
-      `In a compatible AI tool, this prompt is intended as a starting point for ${p.description.charAt(0).toLowerCase() + p.description.slice(1)} Results depend on the tool, settings and references you use.`,
-    ],
-    [
-      "Can I customize the clothing or background?",
-      "Yes. Replace the clothing, setting or colors in the prompt with your own choices. Keep descriptions consistent and adjust one detail at a time.",
-    ],
-    [
-      "What aspect ratio works best?",
-      `Start with ${p.framing}. A 4:5 ratio works well for a portrait feed post. Adjust the crop for your intended platform and your tool’s available settings.`,
-    ],
-    [
-      "Does Prompt King generate the image?",
-      "No. Prompt King helps users discover and copy prompts that can be used with compatible AI tools.",
-    ],
-    [
-      "Can I use this for social media ideas?",
-      "Yes. Use it as creative inspiration and customize the result for your audience. Use photos you have permission to upload, and check your chosen tool’s terms before publishing.",
-    ],
+  const [guide, title] = guideFor(p);
+  const fixes = fixesFor(p);
+  const categoryPath = p.category ? "/category/" + p.category : "/explore";
+  const crumbs = [
+    ["Home", ""],
+    [p.categoryName, categoryPath],
+    [p.title, "/prompt/" + p.slug],
   ];
-
-  const breadcrumbSchema = {
+  const schema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: SITE_URL,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: categoryName,
-        item: `${SITE_URL}/category/${p.category}`,
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: p.title,
-        item: `${SITE_URL}/prompt/${p.slug}`,
-      },
-    ],
-  };
-
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faq.map(([question, answer]) => ({
-      "@type": "Question",
-      name: question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: answer,
-      },
+    itemListElement: crumbs.map(([name, path], i) => ({
+      "@type": "ListItem",
+      name,
+      position: i + 1,
+      item: SITE_URL + path,
     })),
   };
-
   return (
-    <div className="container detail-page">
+    <div className={"container " + styles.page}>
+      {p.indexable && <AdScript />}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
+        }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: safeJsonLd(faqSchema) }}
-      />
-
-      <nav className="breadcrumbs" aria-label="Breadcrumb">
+      <nav aria-label="Breadcrumb" className={styles.trail}>
         <Link href="/">Home</Link>
-        <span>/</span>
-        <Link href={`/category/${p.category}`}>{categoryName}</Link>
-        <span>/</span>
-        <span aria-current="page">{p.title}</span>
+        <ChevronRight size={14} />
+        <Link href={categoryPath}>{p.categoryName}</Link>
       </nav>
-
-      <div className="detail-layout">
-        <article className="detail-main">
-          <Link href="/explore" className="back-link">
-            <ArrowLeft size={16} /> Back to prompts
-          </Link>
-
-          <span className="eyebrow purple detail-eyebrow">
-            YOUR NEXT CREATIVE STARTING POINT
-          </span>
-          <h1>{p.title}</h1>
-
-          <div className="tags">
-            <Link href={`/category/${p.category}`}>{p.categoryName}</Link>
-          </div>
-
-          <div className="compatibility-bar">
-            <span className="comp-label">
-              <Sparkles size={14} /> Tested AI Compatibility:
-            </span>
-            <div className="comp-badges">
-              <span className="comp-badge">Google Gemini (Imagen 3)</span>
-              <span className="comp-badge">Midjourney v6</span>
-              <span className="comp-badge">Flux.1 Dev / Schnell</span>
-              <span className="comp-badge">ChatGPT (DALL-E 3)</span>
-            </div>
-          </div>
-
-          <figure className="detail-figure">
-            <div className="detail-image">
-              <Image
-                src={p.image}
-                alt={p.imageAlt}
-                fill
-                priority
-                sizes="(max-width: 1023px) 100vw, 66vw"
-              />
-            </div>
-            <figcaption>
-              Illustrative style reference. Results depend on prompt formula, reference photo and AI tool settings.
-            </figcaption>
-          </figure>
-
-          <section className="prompt-section">
-            <ExpandablePrompt
-              promptText={p.prompt}
-              isPremium={p.isPremium}
-              specs={{
-                aspectRatio: p.aspectRatio,
-                camera: p.camera,
-                lighting: p.lighting,
-                colorGrade: p.colorGrade,
-              }}
-            />
-
-            {!p.isPremium && (
-              <div className="copy-actions">
-                <CopyPrompt
-                  text={p.prompt}
-                  label="Copy Complete Prompt Formula"
-                  copiedLabel="Prompt Copied to Clipboard! ✨"
-                />
-              </div>
-            )}
-
-            {p.isPremium ? (
-              <div className="copy-actions">
-                <a href={PLAY_STORE_URL} className="button">
-                  Get Prompt King App <ArrowUpRight size={17} />
-                </a>
-              </div>
-            ) : null}
-
-            {/* Negative Prompt Block if available */}
-            {p.negativePrompt && (
-              <div className="negative-prompt-container">
-                <div className="negative-prompt-header">
-                  <span>NEGATIVE PROMPT (WHAT TO AVOID)</span>
-                  <CopyPrompt
-                    text={p.negativePrompt}
-                    variant="quick"
-                    label="COPY NEGATIVE"
-                    copiedLabel="COPIED! ✨"
-                  />
-                </div>
-                <div className="negative-prompt-text">{p.negativePrompt}</div>
-              </div>
-            )}
-          </section>
-
-          <section className="content-section">
-            <h2>About this prompt</h2>
-            <p>{p.about}</p>
-          </section>
-
-          {p.styleNotes ? (
-            <section className="content-section">
-              <h2>Lighting, colour and composition</h2>
+      <h1>{p.title}</h1>
+      <article className={styles.layout}>
+        <div className={styles.photo}>
+          <ReferencePhoto src={p.image} alt={p.imageAlt} />
+        </div>
+        <div className={styles.body}>
+          <ExpandablePrompt
+            key={p.id}
+            promptText={p.prompt}
+            specs={{
+              aspectRatio: p.aspectRatio,
+              camera: p.camera,
+              lighting: p.lighting,
+              colorGrade: p.colorGrade,
+            }}
+            reference={p.reference}
+            variants={p.variants}
+          />
+          {p.negativePrompt && (
+            <details className={styles.negative}>
+              <summary>Negative prompt</summary>
+              <p>{p.negativePrompt}</p>
+              <small>
+                Use only in tools with a separate negative prompt field.
+              </small>
+            </details>
+          )}
+          {p.about && (
+            <section>
+              <h2>About this prompt</h2>
+              <p>{p.about}</p>
+            </section>
+          )}
+          {p.styleNotes && (
+            <section>
+              <h2>Lighting and composition</h2>
               <p>{p.styleNotes}</p>
             </section>
-          ) : null}
-
-          {p.tips ? (
-            <section className="content-section">
-              <h2>Ways to make it your own</h2>
+          )}
+          {p.tips?.length > 0 && (
+            <section>
+              <h2>Ways to change the shot</h2>
               <ul>
-                {p.tips.map((tip) => (
-                  <li key={tip}>{tip}</li>
+                {p.tips.map((t) => (
+                  <li key={t}>{t}</li>
                 ))}
               </ul>
             </section>
-          ) : null}
-
-          <div className="info-grid">
-            {[
-              [Camera, "Best for", p.bestFor],
-              [Scan, "Suggested framing", p.framing],
-              [SlidersHorizontal, "Customization ideas", p.customization],
-              [
-                ClipboardList,
-                "How to use",
-                "Copy the prompt, adapt it to your idea, and paste it into your preferred compatible AI tool. Follow that tool’s instructions for reference photos.",
-              ],
-            ].map(([Icon, title, body]) => (
-              <section key={title}>
-                <Icon size={22} />
-                <h3>{title}</h3>
-                <p>{body}</p>
-              </section>
-            ))}
-          </div>
-
-          <section className="content-section">
-            <h2>A few helpful answers.</h2>
-            <FAQ items={faq} />
-          </section>
-        </article>
-
-        <aside className="detail-sidebar" aria-label="More inspiration">
-          <AppDownloadCTA compact />
-          <section className="sidebar-panel desktop-only-panel">
-            <h2>Another direction?</h2>
-            {related.slice(0, 3).map((r) => (
-              <Link className="mini-prompt" key={r.id} href={`/prompt/${r.slug}`}>
-                <Image src={r.image} alt={r.imageAlt} width={70} height={88} />
-                <span>
-                  <small>{r.categoryName}</small>
-                  <strong>{r.title}</strong>
-                  <span>View prompt →</span>
-                </span>
-              </Link>
-            ))}
-          </section>
-          <section className="sidebar-panel">
-            <h2>Find your aesthetic</h2>
-            <div className="sidebar-categories">
-              {categories.map((c) => (
-                <Link href={`/category/${c.slug}`} key={c.slug}>
-                  {c.name}
-                  <ArrowUpRight size={15} />
-                </Link>
+          )}
+          {fixes.length > 0 && (
+            <section>
+              <h2>Fine-tune the result</h2>
+              {fixes.map(([problem, fix]) => (
+                <details className={styles.fix} key={problem}>
+                  <summary>{problem}</summary>
+                  <p>{fix}</p>
+                </details>
               ))}
-            </div>
-          </section>
-        </aside>
-      </div>
-
-      <RelatedPrompts prompts={related} />
+            </section>
+          )}
+          <Link className={styles.guide} href={"/blog/" + guide}>
+            <BookOpen size={19} />
+            {title} →
+          </Link>
+        </div>
+      </article>
+      {related.length > 0 && <RelatedPrompts prompts={related} />}
       <AppDownloadCTA />
     </div>
   );

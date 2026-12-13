@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
-import Image from "next/image";
+import Image from "./PromptImage";
 import Link from "next/link";
 import { Copy, Check, ArrowUpRight } from "lucide-react";
 
@@ -30,12 +30,12 @@ export default function HeroShowcase({ slides = [] }) {
   const safeIdx = activeIdx >= heroSlides.length ? 0 : activeIdx;
   const current = heroSlides[safeIdx] || heroSlides[0];
 
-  // Fast & lively auto-slide every 2.8 seconds (pauses on mouse hover)
+  // Rotate every eight seconds (pauses on mouse hover)
   useEffect(() => {
-    if (isHovered || heroSlides.length <= 1) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || isHovered || heroSlides.length <= 1) return;
     timerRef.current = setInterval(() => {
       setActiveIdx((prev) => (prev + 1) % heroSlides.length);
-    }, 2800);
+    }, 8000);
     return () => clearInterval(timerRef.current);
   }, [isHovered, heroSlides.length]);
 
@@ -43,10 +43,10 @@ export default function HeroShowcase({ slides = [] }) {
     setActiveIdx(idx);
     if (timerRef.current) {
       clearInterval(timerRef.current);
-      if (!isHovered && heroSlides.length > 1) {
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !isHovered && heroSlides.length > 1) {
         timerRef.current = setInterval(() => {
           setActiveIdx((prev) => (prev + 1) % heroSlides.length);
-        }, 2800);
+        }, 8000);
       }
     }
   };
@@ -115,7 +115,7 @@ export default function HeroShowcase({ slides = [] }) {
                 {current.tag || current.category || "Featured"}
               </span>
               <span className="showcase-badge-meta">
-                {current.lens || "85mm Studio Lens"}
+                {current.lens || "Photo prompt"}
               </span>
             </div>
           </div>
@@ -165,8 +165,8 @@ export default function HeroShowcase({ slides = [] }) {
 
           {/* Compatibility Trust Bar */}
           <div className="showcase-trust-bar">
-            <span>Tested on:</span>
-            <strong>Gemini • Midjourney • Flux • ChatGPT</strong>
+            <span>Image:</span>
+            <strong>Illustrative style reference</strong>
           </div>
         </div>
       </div>

@@ -12,7 +12,7 @@ export const focalLengthLensGuide = {
   intro: [
     "One of the fastest ways to turn an artificial-looking AI image into a convincing photographic portrait is to stop using vague buzzwords like “hyperrealistic,” “ultra-detailed,” or “8K” and instead specify a real camera lens and focal length.",
     "Generative AI models such as Midjourney v6, Google Gemini (Imagen 3), and Flux.1 are trained on millions of real photographic files with embedded camera metadata (EXIF data). When you tell the AI that a photo was taken with an “85mm f/1.4 prime lens,” the model understands the exact optical characteristics associated with that lens: flattering facial compression, shallow depth of field, natural perspective, and realistic background blur.",
-    "Understanding camera focal lengths gives you direct creative control over subject proportions, facial appearance, background context, and overall mood. This guide breaks down the most useful focal lengths for AI prompts, explains why they work, and provides tested copy-and-paste prompt formulas.",
+    "Understanding camera focal lengths gives you direct creative control over subject proportions, facial appearance, background context, and overall mood. This guide breaks down the most useful focal lengths for AI prompts, explains why they work, and provides copy-and-paste prompt formulas.",
   ],
   sections: [
     [

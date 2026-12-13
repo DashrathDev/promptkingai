@@ -3,12 +3,13 @@ const nextConfig = {
   poweredByHeader: false,
   compress: true,
   images: {
-    unoptimized: true,
+    formats: ["image/webp"],
+    minimumCacheTTL: 86400,
     remotePatterns: [
       {
         protocol: "https",
         hostname: "royalprompts.online",
-        pathname: "/**",
+        pathname: "/uploads/images/**",
       },
     ],
   },

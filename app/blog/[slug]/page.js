@@ -1,11 +1,29 @@
 export const dynamicParams = false;
+import AdScript from "@/components/AdScript";
 import Link from "next/link";
 import Image from "next/image";
+import PromptImage from "@/components/PromptImage";
 import { notFound } from "next/navigation";
 import { Calendar, Clock, User, ArrowLeft } from "lucide-react";
 import { allGuides as guides } from "@/data/all-guides";
 import { seo } from "@/lib/site";
 import styles from "./author.module.css";
+import examples from "@/data/guide-examples.json";
+import { listPrompts } from "@/lib/prompt-service";
+function formatted(text) {
+  if (typeof text !== "string") return text;
+  return text
+    .split(/(\*\*[^*]+\*\*|`[^`]+`)/g)
+    .map((part, i) =>
+      part.startsWith("**") ? (
+        <strong key={i}>{part.slice(2, -2)}</strong>
+      ) : part.startsWith("\x60") ? (
+        <code key={i}>{part.slice(1, -1)}</code>
+      ) : (
+        part
+      ),
+    );
+}
 
 const GUIDE_IMAGE_OVERRIDES = {
   "improve-an-ai-photo-prompt": "/images/improve-an-ai-photo-prompt.jpg.jpg",
@@ -23,13 +41,20 @@ export async function generateMetadata({ params }) {
   const g = guides.find((g) => g.slug === slug);
   if (!g) return { title: "Guide not found", robots: { index: false } };
 
-  const baseSeo = seo(g.title, g.description, `/blog/${slug}`, getGuideImage(g));
+  const baseSeo = seo(
+    g.title,
+    g.description,
+    `/blog/${slug}`,
+    getGuideImage(g),
+  );
   return {
     ...baseSeo,
     openGraph: {
       ...baseSeo.openGraph,
       type: "article",
-      publishedTime: g.publishedAt ? `${g.publishedAt}T09:00:00+05:30` : undefined,
+      publishedTime: g.publishedAt
+        ? `${g.publishedAt}T09:00:00+05:30`
+        : undefined,
       authors: [g.author || "Dashrath"],
     },
   };
@@ -39,6 +64,9 @@ export default async function Guide({ params }) {
   const g = guides.find((g) => g.slug === slug);
   if (!g) notFound();
 
+  const [id, exercise] = examples[slug] || [];
+  const example =
+    id && (await listPrompts()).items.find((item) => item.id === id);
   const guideImage = getGuideImage(g);
   const publishedIso = g.publishedAt
     ? `${g.publishedAt}T09:00:00+05:30`
@@ -121,6 +149,7 @@ export default async function Guide({ params }) {
 
   return (
     <article className="container prose page-section">
+      <AdScript />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
@@ -134,13 +163,15 @@ export default async function Guide({ params }) {
       <Link href="/blog" className="back-link">
         <ArrowLeft size={16} aria-hidden="true" /> All guides
       </Link>
-      
+
       <div className="article-meta-header">
         <span className="eyebrow purple detail-eyebrow-badge">{g.label}</span>
         <span className="meta-sep">•</span>
         <span className="meta-item">
           <Calendar size={14} aria-hidden="true" />
-          <time dateTime={g.publishedAt}>{g.formattedDate || "November 2026"}</time>
+          <time dateTime={g.publishedAt}>
+            {g.formattedDate || "November 2026"}
+          </time>
         </span>
         <span className="meta-sep">•</span>
         <span className="meta-item">
@@ -150,7 +181,9 @@ export default async function Guide({ params }) {
         <span className="meta-sep">•</span>
         <span className="meta-item author-tag">
           <User size={14} aria-hidden="true" />
-          <span>By <strong>{g.author || "Dashrath"}</strong></span>
+          <span>
+            By <strong>{g.author || "Dashrath"}</strong>
+          </span>
         </span>
       </div>
 
@@ -166,31 +199,33 @@ export default async function Guide({ params }) {
       >
         <Image
           src={guideImage}
-          alt={`Illustrative portrait reference for ${g.title}`}
+          alt={`Illustrative reference for ${g.title}`}
           fill
           priority
           sizes="(max-width: 800px) 100vw, 800px"
         />
       </div>
-      {typeof g.intro === "string"
-        ? <p>{g.intro}</p>
-        : g.intro?.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
+      {typeof g.intro === "string" ? (
+        <p>{formatted(g.intro)}</p>
+      ) : (
+        g.intro?.map((paragraph) => (
+          <p key={paragraph}>{formatted(paragraph)}</p>
+        ))
+      )}
       {g.sections.map((section) => {
         const heading = Array.isArray(section) ? section[0] : section.heading;
         const content = Array.isArray(section) ? section[1] : section.content;
         const prompts = Array.isArray(section) ? null : section.prompts;
         return (
           <section key={heading}>
-            <h2>{heading}</h2>
-            <p>{content}</p>
+            <h2>{formatted(heading)}</h2>
+            <p>{formatted(content)}</p>
             {prompts?.length ? (
               <div className="guide-prompts">
                 {prompts.map((p) => (
                   <div key={p.label} className="guide-prompt-block">
-                    <h3>{p.label}</h3>
-                    <blockquote>{p.text}</blockquote>
+                    <h3>{formatted(p.label)}</h3>
+                    <blockquote>{formatted(p.text)}</blockquote>
                   </div>
                 ))}
               </div>
@@ -206,13 +241,31 @@ export default async function Guide({ params }) {
             const answer = Array.isArray(faq) ? faq[1] : faq.answer;
             return (
               <div key={question}>
-                <h3>{question}</h3>
-                <p>{answer}</p>
+                <h3>{formatted(question)}</h3>
+                <p>{formatted(answer)}</p>
               </div>
             );
           })}
         </section>
       ) : null}
+      {example && (
+        <section className="guide-example">
+          <h2>Practise with a photo prompt</h2>
+          <Link href={"/prompt/" + example.slug}>
+            <PromptImage
+              width={150}
+              height={190}
+              src={example.image}
+              alt={example.imageAlt}
+            />
+            <span>
+              <strong>{example.title} →</strong>
+              <br />
+              Study {exercise}. Change one detail and compare both versions.
+            </span>
+          </Link>
+        </section>
+      )}
       <div className="prose-cta">
         <h2>Put an idea into words.</h2>
         <p>Find a prompt, change a detail, and explore a new direction.</p>
@@ -220,7 +273,10 @@ export default async function Guide({ params }) {
           Explore prompts →
         </Link>
       </div>
-      <section className={styles.authorBox} aria-labelledby="about-author-heading">
+      <section
+        className={styles.authorBox}
+        aria-labelledby="about-author-heading"
+      >
         <span className="eyebrow purple">ABOUT THE AUTHOR</span>
         <h2 id="about-author-heading">Dashrath</h2>
         <p>

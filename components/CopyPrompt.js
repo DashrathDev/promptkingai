@@ -56,11 +56,11 @@ export default function CopyPrompt({
         {copied ? <Check size={18} /> : <Copy size={18} />}
         <span>{copied ? copiedLabel : label}</span>
       </button>
-      <span className="copy-status" role="status">
+      <span className={error ? "copy-status" : "sr-only"} role="status">
         {error
-          ? "Clipboard unavailable. Select text above to copy manually."
+          ? "Clipboard unavailable. Expand the text and select it to copy."
           : copied
-            ? "Ready to paste into Google Gemini, Midjourney, Flux or ChatGPT."
+            ? "Full prompt copied."
             : ""}
       </span>
     </div>

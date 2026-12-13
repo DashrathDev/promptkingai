@@ -1,16 +1,17 @@
 import "./globals.css";
 import "./showcase.css";
 import Script from "next/script";
+import { adsenseClient as ADSENSE_CLIENT } from "@/components/AdScript";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { DEFAULT_SOCIAL_IMAGE, SITE_URL } from "@/lib/site";
 
 const GA_MEASUREMENT_ID = "G-7Q33F5DEST";
-const ADSENSE_CLIENT = "ca-pub-8067826014307236";
+
 const defaultTitle =
   "Prompt King – Free AI Photo Prompts Library | Copy & Paste";
 const defaultDescription =
-  "Prompt King (promptkingai.com) is the premier free library for discovering, copying, and customizing trending AI photo prompts for portraits, festivals, couples and cinematic looks. Compatible with Gemini, Midjourney & Flux.";
+  "Prompt King (promptkingai.com) is the premier free library for discovering, copying, and customizing trending AI photo prompts for portraits, festivals, couples and cinematic looks. Explore lighting, styling and composition ideas.";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -52,11 +53,6 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <head />
       <body>
-        <Script
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
-          strategy="lazyOnload"
-          crossOrigin="anonymous"
-        />
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
           strategy="afterInteractive"

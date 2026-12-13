@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Brand from "./Brand";
 import { PLAY_STORE_URL } from "@/lib/site";
-import { Mail, Sparkles, ArrowUpRight, ShieldCheck, Heart } from "lucide-react";
+import { Mail, ArrowUpRight, Heart } from "lucide-react";
 
 const footerSections = [
   {
@@ -56,19 +56,8 @@ export default function Footer() {
         <div className="footer-brand-col">
           <Brand />
           <p className="footer-bio">
-            Your premier directory for production-ready AI photo prompts.
-            Curated, tested, and crafted for creators, photographers, and visual storytellers.
+            Discover photo prompts, explore visual references and learn how to adapt each composition to your own images.
           </p>
-
-          <div className="footer-badges">
-            <span className="footer-badge">
-              <Sparkles size={15} /> Tested on Gemini, Midjourney & Flux
-            </span>
-            <span className="footer-badge">
-              <ShieldCheck size={15} /> Original Tested Formulas
-            </span>
-          </div>
-
           <div className="footer-contact-box">
             <a href="mailto:contact@promptkingai.com" className="footer-email-link">
               <Mail size={16} />

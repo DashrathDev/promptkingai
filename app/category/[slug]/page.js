@@ -20,6 +20,7 @@ export default async function Category({ params }) {
   const c = categories.find((c) => c.slug === slug);
   if (!c) notFound();
   const { items } = await listPrompts({ category: slug });
+  if(!items.length) notFound();
   return (
     <div className="container page-section">
       <div className="page-heading">

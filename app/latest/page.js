@@ -15,14 +15,16 @@ export async function generateMetadata({ searchParams }) {
 }
 
 export default async function Latest({ searchParams }) {
-  const page = Math.max(1, Number((await searchParams)?.page) || 1);
+  const param = (await searchParams)?.page ?? "1";
+  if(typeof param !== "string" || !/^[1-9]\d*$/.test(param) || !Number.isSafeInteger(Number(param))) notFound();
+  const page = Number(param);
   const { items, total } = await listPrompts({
     sort: "latest",
     limit: PER_PAGE,
     offset: (page - 1) * PER_PAGE,
   });
   const pages = Math.max(1, Math.ceil(total / PER_PAGE));
-  if (page > pages) notFound();
+  if (page > pages || !items.length) notFound();
 
   return (
     <div className="container page-section">

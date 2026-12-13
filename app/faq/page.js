@@ -43,7 +43,7 @@ const faqItems = [
   ],
   [
     "What are Premium prompts?",
-    "Some prompts may appear under a Premium category or label and may have different access conditions from regular public prompts. Where access is restricted, Prompt King may show a preview or limited information instead of the full prompt.",
+    "Premium listings are excluded from the public web library. The Android app may offer separate access options.",
   ],
   [
     "Do I need an account to use PromptKingAI.com?",
@@ -59,7 +59,7 @@ const faqItems = [
   ],
   [
     "Is Prompt King free to browse?",
-    "Public prompt pages and categories on PromptKingAI.com can generally be browsed without creating an account. Some content may be identified as Premium or may have different access conditions.",
+    "Public prompt pages and categories on PromptKingAI.com can generally be browsed without creating an account. App features may have different access conditions.",
   ],
   [
     "How do I download the Prompt King Android app?",

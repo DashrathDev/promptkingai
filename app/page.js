@@ -16,12 +16,14 @@ import PromptGrid from "@/components/PromptGrid";
 import AppDownloadCTA from "@/components/AppDownloadCTA";
 import BlogPreview from "@/components/BlogPreview";
 import FAQ from "@/components/FAQ";
-import { listPrompts } from "@/lib/prompt-service";
+import AdScript from "@/components/AdScript";
+import { allGuides } from "@/data/all-guides";
+import { listPrompts,getPrompt } from "@/lib/prompt-service";
 import { seo, PLAY_STORE_URL } from "@/lib/site";
 
 const homeSeo = seo(
   "Prompt King – Free AI Photo Prompts Library (Copy & Paste Formulas)",
-  "Discover Prompt King: Your premier free library of ready-to-copy AI photo prompts for portraits, cinematic looks, couples, festivals and creative styles. Compatible with Gemini, Midjourney & Flux.",
+  "Discover Prompt King: Your premier free library of ready-to-copy AI photo prompts for portraits, cinematic looks, couples, festivals and creative styles. Explore lighting and composition tips.",
 );
 
 export const metadata = {
@@ -57,7 +59,7 @@ export const metadata = {
 const homepageFaqs = [
   [
     "What is Prompt King?",
-    "Prompt King (promptkingai.com) is the premier free directory for discovering, copying, and customizing high-quality AI photo prompts. We curate production-tested prompt formulas for portraits, cinematic lighting, couples, and festive photography.",
+    "Prompt King is a library of AI photo prompts for portraits, cinematic lighting, couples and festive photography.",
   ],
   [
     "How do I use and copy prompts from Prompt King?",
@@ -65,11 +67,11 @@ const homepageFaqs = [
   ],
   [
     "Are Prompt King prompts compatible with Midjourney, Gemini and Flux?",
-    "Yes! All prompt formulas on Prompt King are tested for cross-platform compatibility with Google Gemini (Imagen 3), Midjourney v6, Flux.1 (Dev & Schnell), and ChatGPT (DALL-E 3).",
+    "You can adapt the text to different image tools. Model support for reference photos, aspect ratios and negative prompts varies. Images are style references unless marked as actual outputs.",
   ],
   [
     "Is Prompt King free to use?",
-    "Yes, Prompt King is 100% free to browse and copy prompts on promptkingai.com. We also offer a dedicated Prompt King Android app on the Google Play Store for mobile creators.",
+    "You can browse and copy public website prompts for free. The Android app may offer additional content with different access conditions.",
   ],
 ];
 
@@ -139,7 +141,7 @@ export default async function Home() {
       heroCategoryConfigs.map(async ({ slug, label, tag }) => {
         try {
           const res = await listPrompts({ category: slug, sort: "latest", limit: 1 });
-          const item = res.items?.[0];
+          const item = res.items[0] && await getPrompt(res.items[0].slug);
           if (!item) return null;
           return {
             id: item.id,
@@ -151,7 +153,7 @@ export default async function Home() {
             slug: item.slug,
             prompt: (item.prompt || item.description || "").replace(/^Description:\s*/i, ""),
             desc: item.description ? item.description.replace(/^Description:\s*/i, "") : item.title,
-            lens: "85mm Studio Lens",
+            lens: item.aspectRatio || "Photo prompt",
             tag,
             link: `/prompt/${item.slug}`,
           };
@@ -164,6 +166,7 @@ export default async function Home() {
 
   return (
     <>
+      <AdScript/>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
@@ -175,7 +178,7 @@ export default async function Home() {
         <div className="container hero-grid">
           <div className="hero-copy">
             <span className="hero-kicker">
-              <Sparkles size={15} /> #1 FREE AI PHOTO PROMPTS LIBRARY
+              <Sparkles size={15} /> FREE AI PHOTO PROMPTS LIBRARY
             </span>
             <h1>
               Copy. Paste.{" "}
@@ -193,18 +196,18 @@ export default async function Home() {
             {/* Stats Trust Bar */}
             <div className="hero-stats">
               <div className="hero-stat">
-                <span className="hero-stat-num">1,000+</span>
+                <span className="hero-stat-num">{latest.total}</span>
                 <span className="hero-stat-label">AI Prompts</span>
               </div>
               <div className="hero-stat-divider" />
               <div className="hero-stat">
-                <span className="hero-stat-num">20+</span>
-                <span className="hero-stat-label">Expert Guides</span>
+                <span className="hero-stat-num">{allGuides.length}</span>
+                <span className="hero-stat-label">Photo Guides</span>
               </div>
               <div className="hero-stat-divider" />
               <div className="hero-stat">
-                <span className="hero-stat-num">100%</span>
-                <span className="hero-stat-label">Free Forever</span>
+                <span className="hero-stat-num">Free</span>
+                <span className="hero-stat-label">Web access</span>
               </div>
             </div>
             <div className="hero-buttons">

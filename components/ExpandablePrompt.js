@@ -6,30 +6,53 @@ import CopyPrompt from "./CopyPrompt";
 
 export default function ExpandablePrompt({
   promptText,
-  isPremium = false,
+  reference,
+  variants = [],
   specs = {},
 }) {
+  const [selected, select] = useState(0);
+  const text = selected === 0 ? promptText : variants[selected - 1].prompt;
   const [expanded, setExpanded] = useState(false);
 
   // If text is short (< 300 characters), no need to collapse
-  const isLong = (promptText || "").length > 300;
+  const isLong = text.length > 300;
 
   return (
     <div className="prompt-card-wrapper">
       <div className="prompt-card-header">
         <div className="prompt-card-title">
-          <span className="status-live-dot" />
-          <span>READY-TO-COPY AI PROMPT</span>
+          <span>AI PROMPT</span>
         </div>
-        {!isPremium && <CopyPrompt text={promptText} variant="quick" />}
+        <CopyPrompt key={selected} text={text} copiedLabel="Copied!" />
       </div>
 
+      {variants?.length > 0 && (
+        <div
+          className="prompt-variants"
+          aria-label="Prompt variations"
+          role="group"
+        >
+          {["Original", ...variants.map((v) => v.label)].map((label, i) => (
+            <button
+              type="button"
+              key={label}
+              aria-pressed={selected === i}
+              onClick={() => {
+                select(i);
+                setExpanded(false);
+              }}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
       <div
         className={`prompt-text-container ${
           isLong && !expanded ? "collapsed" : "expanded"
         }`}
       >
-        <div className="prompt-text">{promptText}</div>
+        <div className="prompt-text">{text}</div>
         {isLong && !expanded && <div className="prompt-fade-overlay" />}
       </div>
 
@@ -57,11 +80,13 @@ export default function ExpandablePrompt({
       )}
 
       {/* Quick Specs Chips */}
-      {(specs.aspectRatio ||
+      {(reference ||
+        specs.aspectRatio ||
         specs.camera ||
         specs.lighting ||
         specs.colorGrade) && (
         <div className="prompt-specs-row">
+          {reference && <span className="spec-tag">Use a reference photo</span>}
           {specs.aspectRatio && (
             <span className="spec-tag">
               <strong>Aspect Ratio:</strong> {specs.aspectRatio}
@@ -74,7 +99,7 @@ export default function ExpandablePrompt({
           )}
           {specs.lighting && (
             <span className="spec-tag">
-              <strong>Lighting:</strong> {specs.lighting.split(".")[0]}
+              <strong>Lighting:</strong> {specs.lighting}
             </span>
           )}
           {specs.colorGrade && (

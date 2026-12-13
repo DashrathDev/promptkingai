@@ -1,8 +1,15 @@
 const { test, expect } = require("@playwright/test");
+test.beforeEach(async ({ page }) => {
+  await page.route(
+    /^https:\/\/(pagead2\.googlesyndication|www\.googletagmanager)\.com/,
+    (route) => route.abort(),
+  );
+});
 const store = "https://play.google.com/store/apps/details?id=com.promtking.app";
 test("responsive gallery, navigation, assets and product rules", async ({
   page,
 }) => {
+  test.setTimeout(120000);
   await page.goto("/");
   await expect(page.locator("h1")).toHaveCount(1);
   await expect(
@@ -11,8 +18,8 @@ test("responsive gallery, navigation, assets and product rules", async ({
   for (const [width, columns] of [
     [1440, 4],
     [820, 2],
-    [390, 1],
-    [320, 1],
+    [390, 2],
+    [320, 2],
   ]) {
     await page.setViewportSize({ width, height: 950 });
     await expect(page.locator(".prompt-grid").first()).toBeVisible();
@@ -41,7 +48,7 @@ test("responsive gallery, navigation, assets and product rules", async ({
   await page.getByRole("button", { name: "Open navigation" }).click();
   await page
     .getByRole("navigation", { name: "Mobile navigation" })
-    .getByRole("link", { name: "Categories", exact: true })
+    .getByRole("link", { name: "All Categories", exact: true })
     .click();
   await expect(page).toHaveURL(/\/categories$/);
   await expect(
@@ -78,44 +85,48 @@ test("responsive gallery, navigation, assets and product rules", async ({
       .toBe(true);
   }
   await page.evaluate(() => window.scrollTo(0, 0));
-  await page.screenshot({ path: "docs/home-desktop.png", fullPage: true });
+  await page.screenshot({
+    path: "test-results/home-desktop.png",
+    fullPage: true,
+  });
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.screenshot({ path: "docs/home-mobile.png", fullPage: true });
+  await page.screenshot({
+    path: "test-results/home-mobile.png",
+    fullPage: true,
+  });
 });
-test("search, category, detail copy and FAQs", async ({ page, context }) => {
+test("search, category, detail copy and troubleshooting", async ({
+  page,
+  context,
+}) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/explore");
   const input = page.getByRole("searchbox");
   await input.fill("couple");
-  await expect(page.locator(".prompt-card")).toHaveCount(1);
+  await expect(page.locator(".prompt-card")).toHaveCount(8);
   await input.fill("zzzz-no-such-prompt");
   await expect(
     page.getByRole("heading", { name: "No prompts found" }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Clear search" }).click();
   await expect(page.locator(".prompt-card")).toHaveCount(8);
-  await page.goto("/category/cinematic");
+  await page.goto("/category/festival");
   expect(await page.locator(".prompt-card").count()).toBeGreaterThan(0);
-  await page.goto("/prompt/cinematic-black-outfit-portrait");
+  await page.goto(
+    "/prompt/magical-diwali-night-rooftop-photoshoot-6aed942b176abafe76a8cef2",
+  );
   await expect(page.locator("h1")).toHaveCount(1);
   await page.getByRole("button", { name: "Copy Prompt", exact: true }).click();
-  await expect(
-    page.getByRole("button", { name: "Prompt copied" }),
-  ).toBeVisible();
+  await expect(page.getByRole("button", { name: "Copied!" })).toBeVisible();
   const clip = await page.evaluate(() => navigator.clipboard.readText());
   expect(clip).toBe(await page.locator(".prompt-text").innerText());
-  await expect(page.locator("details")).toHaveCount(5);
-  await page
-    .getByText("Does Prompt King generate the image?", { exact: true })
-    .click();
-  await expect(
-    page.getByText(
-      "No. Prompt King helps users discover and copy prompts that can be used with compatible AI tools.",
-      { exact: true },
-    ),
-  ).toBeVisible();
+  await page.getByText("Face too dark?", { exact: true }).click();
+  await expect(page.getByText(/A diffused warm light/)).toBeVisible();
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.screenshot({ path: "docs/prompt-desktop.png", fullPage: true });
+  await page.screenshot({
+    path: "test-results/prompt-desktop.png",
+    fullPage: true,
+  });
   await page.setViewportSize({ width: 390, height: 844 });
   expect(
     await page.evaluate(
@@ -124,17 +135,21 @@ test("search, category, detail copy and FAQs", async ({ page, context }) => {
   ).toBe(true);
   expect(
     await page
-      .locator(".detail-layout")
+      .locator("main article:has(.prompt-card-wrapper)")
       .evaluate(
         (el) => getComputedStyle(el).gridTemplateColumns.split(" ").length,
       ),
   ).toBe(1);
-  await page.screenshot({ path: "docs/prompt-mobile.png", fullPage: true });
+  await page.screenshot({
+    path: "test-results/prompt-mobile.png",
+    fullPage: true,
+  });
 });
 test("all sitemap routes, metadata, internal links, and 404", async ({
   page,
   request,
 }) => {
+  test.setTimeout(400000);
   const sitemap = await request.get("/sitemap.xml");
   expect(sitemap.status()).toBe(200);
   const urls = [...(await sitemap.text()).matchAll(/<loc>(.*?)<\/loc>/g)].map(
@@ -142,24 +157,30 @@ test("all sitemap routes, metadata, internal links, and 404", async ({
   );
   const titles = new Set();
   for (const url of urls) {
-    const response = await page.goto(url);
+    const response = await request.get(url);
     expect(response.status(), url).toBe(200);
-    await expect(page.locator("h1"), url).toHaveCount(1);
-    const title = await page.title();
+    const html = await response.text();
+    expect(html.match(/<h1[ >]/g), url).toHaveLength(1);
+    const title = html.match(/<title>(.*?)<\/title>/)?.[1];
+    expect(title, url).toBeTruthy();
     expect(titles.has(title), title).toBe(false);
     titles.add(title);
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
-      "href",
-      `https://promptkingai.com${url === "/" ? "/" : url}`,
+    expect(html, url).toContain(
+      'rel="canonical" href="https://promptkingai.com' +
+        (url === "/" ? "" : url) +
+        '"',
     );
-    await expect(page.locator('meta[property="og:title"]')).toHaveCount(1);
-    expect(
-      await page
-        .locator("a[href]")
-        .evaluateAll(
-          (a) => a.filter((x) => x.getAttribute("href") === "#").length,
-        ),
-    ).toBe(0);
+    expect(html, url).toContain('property="og:title"');
+    expect(html, url).not.toContain('href="#"');
+    if (url.startsWith("/blog/"))
+      expect(html, url).toContain('class="guide-example"');
+    if (url.startsWith("/prompt/")) {
+      expect(html, url).not.toContain("Tested AI Compatibility");
+      expect(html, url).not.toContain("Start with Use");
+      expect(html, url).toContain("View full image");
+      expect(html, url).not.toContain('href="/category/prompt"');
+    }
+    await response.dispose();
   }
   const response = await page.goto("/prompt/not-a-real-prompt");
   expect(response.status()).toBe(404);

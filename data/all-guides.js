@@ -44,4 +44,16 @@ export const allGuides = [
   cameraAnglesFramingGuide,
   faceConsistencyGuide,
   ...baseGuides,
-];
+].map((guide) =>
+  guide.date && !guide.publishedAt
+    ? {
+        ...guide,
+        label: guide.label || guide.category,
+        publishedAt: guide.date,
+        formattedDate: new Date(guide.date + "T00:00:00Z").toLocaleDateString(
+          "en-US",
+          { month: "long", year: "numeric", day: "numeric", timeZone: "UTC" },
+        ),
+      }
+    : guide,
+);

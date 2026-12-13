@@ -60,22 +60,10 @@ export const categories = [
     description: "Bridal portrait, styling and wedding photo prompt ideas.",
   },
   {
-    id: "695b4d1078b6ef663470e69e",
-    slug: "south-india",
-    name: "South India",
-    description: "South Indian traditional portrait and styling prompts.",
-  },
-  {
-    id: "695b4d3b78b6ef663470e69f",
-    slug: "vintage-retro",
-    name: "Vintage Retro",
-    description: "Vintage and retro-inspired portrait prompt ideas.",
-  },
-  {
-    id: "695cb23878b6ef663470e6bb",
-    slug: "premium",
-    name: "Premium",
-    description: "Premium prompts available through the Prompt King app.",
+    id: "69bc1f0378b6ef663470eb40",
+    slug: "cricket",
+    name: "Cricket",
+    description: "Build a stadium poster with jersey lettering, a player portrait and a second pose.",
   },
   {
     id: "6986e32578b6ef663470e870",
@@ -87,7 +75,7 @@ export const categories = [
     id: "699310c978b6ef663470e900",
     slug: "enhance",
     name: "Enhance",
-    description: "Prompts focused on enhanced detail and polished 4K-style results.",
+    description: "Start with a well-lit photo. Compare small details at the same zoom level before and after editing, especially eyelashes, hair edges and text.",
   },
   {
     id: "699ec1ed78b6ef663470e9d8",
