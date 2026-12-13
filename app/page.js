@@ -6,19 +6,15 @@ import {
   Copy,
   Layers3,
   Compass,
-  Check,
-  Zap,
 } from "lucide-react";
 import HeroShowcase from "@/components/HeroShowcase";
-import SearchBar from "@/components/SearchBar";
 import CategoryChips from "@/components/CategoryChips";
 import PromptGrid from "@/components/PromptGrid";
 import AppDownloadCTA from "@/components/AppDownloadCTA";
 import BlogPreview from "@/components/BlogPreview";
 import FAQ from "@/components/FAQ";
 import AdScript from "@/components/AdScript";
-import { allGuides } from "@/data/all-guides";
-import { listPrompts,getPrompt } from "@/lib/prompt-service";
+import { listPrompts, getHeroSlides } from "@/lib/prompt-service";
 import { seo, PLAY_STORE_URL } from "@/lib/site";
 
 const homeSeo = seo(
@@ -126,43 +122,11 @@ const schemaData = {
 };
 
 export default async function Home() {
-  const trending = await listPrompts({ sort: "featured", limit: 4 });
-  const latest = await listPrompts({ sort: "latest", limit: 12 });
-
-  const heroCategoryConfigs = [
-    { slug: "trending", label: "Trending", tag: "Hot" },
-    { slug: "festival", label: "Festival", tag: "Festive" },
-    { slug: "couple", label: "Couple", tag: "Romantic" },
-    { slug: "girls", label: "Girls", tag: "Portrait" },
-  ];
-
-  const heroSlides = (
-    await Promise.all(
-      heroCategoryConfigs.map(async ({ slug, label, tag }) => {
-        try {
-          const res = await listPrompts({ category: slug, sort: "latest", limit: 1 });
-          const item = res.items[0] && await getPrompt(res.items[0].slug);
-          if (!item) return null;
-          return {
-            id: item.id,
-            title: item.title,
-            category: label,
-            categorySlug: slug,
-            image: item.image,
-            imageAlt: item.imageAlt || item.title,
-            slug: item.slug,
-            prompt: (item.prompt || item.description || "").replace(/^Description:\s*/i, ""),
-            desc: item.description ? item.description.replace(/^Description:\s*/i, "") : item.title,
-            lens: item.aspectRatio || "Photo prompt",
-            tag,
-            link: `/prompt/${item.slug}`,
-          };
-        } catch {
-          return null;
-        }
-      })
-    )
-  ).filter(Boolean);
+  const [trending, latest, heroSlides] = await Promise.all([
+    listPrompts({ sort: "featured", limit: 4 }),
+    listPrompts({ sort: "latest", limit: 12 }),
+    getHeroSlides(),
+  ]);
 
   return (
     <>
@@ -171,72 +135,10 @@ export default async function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
       />
-      <section className="hero">
-        {/* Animated gradient orbs */}
-        <div className="hero-orb hero-orb-1" aria-hidden="true" />
-        <div className="hero-orb hero-orb-2" aria-hidden="true" />
-        <div className="container hero-grid">
-          <div className="hero-copy">
-            <span className="hero-kicker">
-              <Sparkles size={15} /> FREE AI PHOTO PROMPTS LIBRARY
-            </span>
-            <h1>
-              Copy. Paste.{" "}
-              <span className="aurora-text">
-                Create.<span className="title-spark">✳</span>
-              </span>
-              <br />
-              <span className="hero-h1-sub">AI Photo Prompts, Ready to Use</span>
-            </h1>
-            <p>
-              Explore ready-to-copy prompts for portraits, cinematic photos,
-              couples, festivals and more. Find a style you love, copy the
-              prompt, and use it in your preferred AI tool.
-            </p>
-            {/* Stats Trust Bar */}
-            <div className="hero-stats">
-              <div className="hero-stat">
-                <span className="hero-stat-num">{latest.total}</span>
-                <span className="hero-stat-label">AI Prompts</span>
-              </div>
-              <div className="hero-stat-divider" />
-              <div className="hero-stat">
-                <span className="hero-stat-num">{allGuides.length}</span>
-                <span className="hero-stat-label">Photo Guides</span>
-              </div>
-              <div className="hero-stat-divider" />
-              <div className="hero-stat">
-                <span className="hero-stat-num">Free</span>
-                <span className="hero-stat-label">Web access</span>
-              </div>
-            </div>
-            <div className="hero-buttons">
-              <Link href="#feed" className="button">
-                Explore Prompts <ArrowRight size={18} />
-              </Link>
-              <a href={PLAY_STORE_URL} className="button button-outline">
-                Download App <ArrowUpRight size={17} />
-              </a>
-            </div>
-            <div className="hero-steps">
-              <span>
-                <Check size={15} /> Discover a style
-              </span>
-              <span>
-                <Check size={15} /> Copy the prompt
-              </span>
-              <span>
-                <Zap size={15} /> Create instantly
-              </span>
-            </div>
-          </div>
-          <HeroShowcase slides={heroSlides} />
-        </div>
-      </section>
+      <HeroShowcase slides={heroSlides} />
       <div className="container discovery">
-        <SearchBar />
         <div className="category-label">
-          <span>FIND YOUR AESTHETIC</span>
+          <span><span className="hero-stat-num">{latest.total}</span> PHOTO PROMPTS</span>
           <Link href="/categories">
             All categories <ArrowRight size={16} />
           </Link>

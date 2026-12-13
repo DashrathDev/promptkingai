@@ -60,6 +60,8 @@ test("responsive gallery, navigation, assets and product rules", async ({
     .evaluateAll((a) => a.map((x) => x.href));
   expect(links.length).toBeGreaterThan(3);
   expect(links.every((x) => x === store)).toBe(true);
+  // Hold the carousel still while inspecting each image, including lazy images below it.
+  await page.getByRole("button", { name: "Pause animation" }).click();
   for (const img of await page.locator("img").all()) {
     await img.scrollIntoViewIfNeeded();
     await expect
@@ -78,6 +80,8 @@ test("responsive gallery, navigation, assets and product rules", async ({
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
+  // Hold the carousel still while inspecting each image, including lazy images below it.
+  await page.getByRole("button", { name: "Pause animation" }).click();
   for (const img of await page.locator("img").all()) {
     await img.scrollIntoViewIfNeeded();
     await expect
