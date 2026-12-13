@@ -67,6 +67,7 @@ test("hero photos, View links, search and category controls", async ({
     [1440, 900],
     [390, 844],
     [320, 640],
+    [424, 640],
     [768, 1024],
     [1024, 768],
   ]) {
@@ -87,7 +88,15 @@ test("hero photos, View links, search and category controls", async ({
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     ).toBe(true);
-    expect((await view.boundingBox()).y).toBeLessThan(height);
+    const button = await view.boundingBox();
+    expect(button.y).toBeLessThan(height);
+    if (width <= 760) {
+      const photo = await foreground.boundingBox();
+      expect(photo.width).toBeGreaterThan(width * 0.44);
+      expect(button.y).toBeGreaterThan(photo.y + photo.height);
+      expect(button.width).toBeLessThan(photo.width / 2);
+      expect(button.y + button.height).toBeLessThanOrEqual(height);
+    }
     await page.screenshot({
       path: `test-results/orbit-${width}.jpg`,
       quality: 92,

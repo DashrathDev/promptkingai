@@ -272,7 +272,7 @@ export default function HeroShowcase({ slides }) {
                           fill
                           draggable={false}
                           className={styles.photo}
-                          sizes="(max-width: 760px) 44vw, (max-width: 1200px) 24vw, 340px"
+                          sizes="(max-width: 760px) min(56vw, 255px), (max-width: 940px) and (orientation: portrait) 270px, (max-width: 1200px) 24vw, 340px"
                           loading="eager"
                           fetchPriority={center ? "high" : "low"}
                         />
