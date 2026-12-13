@@ -1,5 +1,6 @@
 import "./globals.css";
 import "./showcase.css";
+import "./cta-animations.css";
 import Script from "next/script";
 import { adsenseClient as ADSENSE_CLIENT } from "@/components/AdScript";
 import Header from "@/components/Header";
@@ -65,6 +66,7 @@ export default function RootLayout({ children }) {
             gtag('config', '${GA_MEASUREMENT_ID}');
           `}
         </Script>
+        <Script src="/cta-sparkle.js" strategy="afterInteractive" />
         <a href="#main" className="skip-link">
           Skip to content
         </a>

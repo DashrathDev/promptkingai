@@ -1,0 +1,186 @@
+/* =========================================================
+   Prompt King · CTA button animations
+   Only adds motion to existing buttons: colours, sizes and
+   fonts come from globals.css as before. Loaded last in
+   app/layout.js. Sparkles on copy: public/cta-sparkle.js
+   ========================================================= */
+
+/* ---------- shared base ---------- */
+.button,
+.prompt-quick-copy,
+.play-button,
+.prompt-expand-btn,
+.chip,
+footer a[class*="store"] {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease,
+    background-color 0.25s ease, background-size 0.4s ease, border-color 0.25s ease,
+    color 0.25s ease;
+}
+.button svg,
+.play-button svg,
+.text-link svg,
+footer a[class*="store"] svg {
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ---------- 1. light sweep across the main buttons ---------- */
+.button:not(.secondary)::after,
+.play-button::after,
+footer a[class*="store"]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 45%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+  transform: skewX(-18deg);
+  animation: pk-shine 5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+.header-download::after { animation-delay: 1.4s; }
+.copy-main-btn::after { animation-delay: 0.6s; }
+.search-submit-btn::after { animation-delay: 2.2s; }
+footer a[class*="store"]::after { animation-delay: 3s; }
+.play-button::after {
+  background: linear-gradient(105deg, transparent, rgba(111, 59, 184, 0.14), transparent);
+  animation-delay: 2.6s;
+}
+@keyframes pk-shine {
+  0%, 64% { left: -60%; }
+  90%, 100% { left: 130%; }
+}
+
+/* ---------- 2. hover lift, arrow nudge, press ---------- */
+.button:not(.secondary):hover,
+footer a[class*="store"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -10px rgba(84, 36, 141, 0.6);
+}
+.button:hover svg { transform: translateX(3px); }
+.header-download:hover svg,
+footer a[class*="store"]:hover svg { transform: translate(2px, -2px); }
+.text-link:hover svg { transform: translateX(3px); }
+.button:active,
+.prompt-quick-copy:active,
+.play-button:active,
+.chip:active,
+footer a[class*="store"]:active {
+  transform: translateY(0) scale(0.96);
+  transition-duration: 0.08s;
+}
+
+/* ---------- 3. header "Download App": soft pulse ring ---------- */
+.header-download { animation: pk-ring 3.2s ease-out infinite; }
+.header-download:hover { animation: none; }
+@keyframes pk-ring {
+  0% { box-shadow: 0 0 0 0 rgba(111, 59, 184, 0.45); }
+  70% { box-shadow: 0 0 0 9px rgba(111, 59, 184, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(111, 59, 184, 0); }
+}
+
+/* ---------- 4. white secondary button: purple fills in on hover ---------- */
+.button.secondary {
+  background-image: linear-gradient(110deg, #54248d, #7945bd);
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+}
+.button.secondary:hover {
+  background-image: linear-gradient(110deg, #54248d, #7945bd);
+  background-size: 100% 100%;
+  color: #fff;
+  border-color: transparent;
+}
+
+/* ---------- 5. "Copy Prompt": small wiggle every 7s, pop when copied ---------- */
+.copy-main-btn:not(.copied) { animation: pk-nudge 7s ease-in-out 2s infinite; }
+.copy-main-btn:hover { animation: none; }
+@keyframes pk-nudge {
+  0%, 84%, 100% { transform: none; }
+  87% { transform: rotate(-2deg) scale(1.04); }
+  90% { transform: rotate(2deg) scale(1.04); }
+  93% { transform: rotate(-1deg) scale(1.02); }
+  96% { transform: none; }
+}
+.copy-main-btn.copied,
+.prompt-quick-copy.copied { animation: pk-pop 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes pk-pop {
+  0% { transform: scale(0.92); }
+  60% { transform: scale(1.06); }
+  100% { transform: none; }
+}
+
+/* ---------- 6. small COPY on prompt cards ---------- */
+.prompt-quick-copy:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 14px -6px rgba(84, 36, 141, 0.7);
+}
+
+/* ---------- 7. ripple + sparkles (created by public/cta-sparkle.js) ---------- */
+.pk-ripple {
+  position: absolute;
+  z-index: 2;
+  border-radius: 50%;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.4);
+  transform: scale(0);
+  animation: pk-ripple 0.6s ease-out forwards;
+}
+@keyframes pk-ripple { to { transform: scale(1); opacity: 0; } }
+.pk-spark {
+  position: fixed;
+  z-index: 9999;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+
+/* ---------- 8. Google Play buttons ---------- */
+.play-button:hover {
+  transform: translateY(-3px);
+  border-color: #b99be6;
+  box-shadow: 0 14px 28px -14px rgba(84, 36, 141, 0.55);
+}
+
+/* ---------- 9. category chips ---------- */
+.chip:hover { box-shadow: 0 8px 18px -10px rgba(84, 36, 141, 0.45); }
+.chip.active {
+  background-image: linear-gradient(110deg, #5b2a86, #8656cf, #5b2a86);
+  background-size: 220% 100%;
+  animation: pk-flow 5s linear infinite;
+}
+@keyframes pk-flow { to { background-position: -220% 0; } }
+
+/* ---------- 10. "Show Full Prompt" ---------- */
+.prompt-expand-btn:hover { transform: translateY(-1px); }
+
+/* ---------- 11. "View Prompt →" links: underline draws in ---------- */
+.text-link {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+  transition: background-size 0.3s ease, color 0.2s ease;
+}
+.text-link:hover { background-size: 100% 1.5px; }
+
+/* ---------- respect "reduce motion" ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .prompt-quick-copy,
+  .play-button,
+  .prompt-expand-btn,
+  .chip,
+  .text-link,
+  footer a[class*="store"] {
+    animation: none !important;
+    transition: none !important;
+  }
+  .button::after,
+  .play-button::after,
+  footer a[class*="store"]::after {
+    display: none;
+  }
+}
