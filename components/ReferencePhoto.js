@@ -18,12 +18,23 @@ export default function ReferencePhoto({ src, alt }) {
         <Image
           src={src}
           alt={alt}
-          fill
+          width={900}
+          height={1600}
           priority
-          sizes="(max-width: 760px) 92vw, 490px"
+          sizes="(max-width: 819px) 92vw, 520px"
+          onLoad={({ currentTarget: img }) => {
+            if (img.naturalHeight) {
+              img
+                .closest("figure")
+                .style.setProperty(
+                  "--photo-ratio",
+                  String(img.naturalWidth / img.naturalHeight),
+                );
+            }
+          }}
         />
-        <span>
-          <Maximize2 size={15} aria-hidden /> Full image
+        <span aria-hidden="true">
+          <Maximize2 size={18} />
         </span>
       </button>
       <figcaption>Style reference · Your result may vary</figcaption>
@@ -42,7 +53,10 @@ export default function ReferencePhoto({ src, alt }) {
         >
           <X size={24} />
         </button>
-        <img loading="lazy" src={src} alt={alt} />
+        <div className={styles.ambient} aria-hidden="true">
+          <img loading="lazy" src={src} alt="" />
+        </div>
+        <img className={styles.original} loading="lazy" src={src} alt={alt} />
       </dialog>
     </figure>
   );

@@ -91,6 +91,14 @@ test("full preview, variants, prompt expansion, reduced motion and layout", asyn
       ),
     ).toBeTruthy();
     await view.locator("img").evaluate((e) => e.decode());
+    const frame = await view.boundingBox();
+    const photo = await view.locator("img").boundingBox();
+    expect(Math.abs(frame.width - photo.width)).toBeLessThan(1);
+    expect(Math.abs(frame.height - photo.height)).toBeLessThan(1);
+    const ratio = await view
+      .locator("img")
+      .evaluate((e) => e.naturalWidth / e.naturalHeight);
+    expect(frame.width / frame.height).toBeCloseTo(ratio, 2);
     await page.screenshot({
       path: testInfo.outputPath("preview-" + width + ".png"),
     });
@@ -102,18 +110,21 @@ test("full preview, variants, prompt expansion, reduced motion and layout", asyn
     .poll(
       () =>
         page
-          .locator("dialog img")
+          .locator("dialog > img")
           .evaluate((e) => (e.complete ? e.naturalWidth : 0)),
       { timeout: 15000 },
     )
     .toBeGreaterThan(0);
-  await page.screenshot({ path: testInfo.outputPath("preview-full.png") });
+  await page.screenshot({
+    path: testInfo.outputPath("preview-full.png"),
+    animations: "disabled",
+  });
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toBeHidden();
   await expect(view).toBeFocused();
   await page.emulateMedia({ reducedMotion: "reduce" });
   await view.click();
-  await expect(page.getByRole("dialog").locator("img")).toHaveCSS(
+  await expect(page.locator("dialog > img")).toHaveCSS(
     "animation-name",
     "none",
   );
@@ -132,4 +143,43 @@ test("full preview, variants, prompt expansion, reduced motion and layout", asyn
     "Tested AI Compatibility",
   );
   expect(errors).toEqual([]);
+});
+
+test("preview frame follows square and landscape photos without letterboxing", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const path of [
+    "public/brand/prompt-king-icon.png",
+    "public/images/food-gastronomy-ai-photography-prompts.jpg",
+  ]) {
+    const handle = (route) => route.fulfill({ path });
+    const match = /17567b24-0886-45ad-ac94-9abe6bee65c2/;
+    await page.route(match, handle);
+    await page.goto(diwali);
+    const button = page.getByRole("button", { name: "View full image" });
+    await expect
+      .poll(() =>
+        button.evaluate((el) => {
+          const img = el.querySelector("img");
+          return (
+            img.complete &&
+            img.naturalWidth &&
+            Math.abs(
+              el.offsetWidth / el.offsetHeight -
+                img.naturalWidth / img.naturalHeight,
+            ) < 0.01
+          );
+        }),
+      )
+      .toBe(true);
+    await expect
+      .poll(() =>
+        button
+          .locator("img")
+          .evaluate((img) => img.naturalWidth / img.naturalHeight),
+      )
+      .toBeGreaterThan(0.95);
+    await page.unroute(match, handle);
+  }
 });
