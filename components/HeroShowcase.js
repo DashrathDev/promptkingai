@@ -1,8 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import {
-  ArrowUpRight,
+  ArrowRight,
   ChevronLeft,
   ChevronRight,
   Pause,
@@ -256,7 +257,7 @@ export default function HeroShowcase({ slides }) {
                   const offset = slot(i, active, items.length);
                   if (Math.abs(offset) > 2) return null;
                   const center = offset === 0;
-                  const Element = center ? "a" : "button";
+                  const Element = center ? Link : "button";
                   return (
                     <div
                       key={item.id}
@@ -280,8 +281,7 @@ export default function HeroShowcase({ slides }) {
                           {...(center
                             ? {
                                 href: "/prompt/" + item.slug,
-                                target: "_blank",
-                                rel: "noopener",
+                                prefetch: false,
                                 draggable: false,
                               }
                             : {
@@ -291,7 +291,7 @@ export default function HeroShowcase({ slides }) {
                               })}
                           aria-label={
                             center
-                              ? "Open " + item.title + " in a new tab"
+                              ? "Open " + item.title
                               : "Show " + item.categoryName
                           }
                         />
@@ -305,15 +305,14 @@ export default function HeroShowcase({ slides }) {
                   <small>AI photo prompt</small>
                   <strong>{current.categoryName}</strong>
                 </div>
-                <a
+                <Link
                   className={styles.view}
                   href={"/prompt/" + current.slug}
-                  target="_blank"
-                  rel="noopener"
-                  aria-label={"View " + current.title + " in a new tab"}
+                  prefetch={false}
+                  aria-label={"View " + current.title}
                 >
-                  View <ArrowUpRight size={17} aria-hidden="true" />
-                </a>
+                  View <ArrowRight size={17} aria-hidden="true" />
+                </Link>
               </div>
             </div>
             {items.length > 1 && (

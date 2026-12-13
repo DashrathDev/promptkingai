@@ -109,10 +109,24 @@ test("hero photos, View links, search and category controls", async ({
   await expect(select).toHaveValue(slides[0].category);
   await hero.getByRole("button", { name: "Previous category" }).click();
   await expect(select).toHaveValue(slides.at(-1).category);
-  const [tab] = await Promise.all([page.waitForEvent("popup"), view.click()]);
-  await tab.waitForLoadState("domcontentloaded");
-  expect(new URL(tab.url()).pathname).toBe("/prompt/" + slides.at(-1).slug);
-  await tab.close();
+  const home = page.url();
+  const tabs = page.context().pages().length;
+  for (const [width, link] of [
+    [390, view],
+    [1440, hero.locator('[data-slot="0"] a')],
+  ]) {
+    await page.setViewportSize({ width, height: 844 });
+    await select.selectOption(slides.at(-1).category);
+    await expect(hero.locator('a[target="_blank"]')).toHaveCount(0);
+    await link.click();
+    await expect(page).toHaveURL(
+      new URL("/prompt/" + slides.at(-1).slug, home).href,
+    );
+    expect(page.context().pages().length).toBe(tabs);
+    await page.goBack({ waitUntil: "domcontentloaded" });
+    await expect(page).toHaveURL(home);
+    await expect(view).toBeVisible();
+  }
   await hero.getByRole("searchbox").fill("couple");
   await hero.getByRole("button", { name: "Search", exact: true }).click();
   await expect(page).toHaveURL(/\/explore\?q=couple$/);
