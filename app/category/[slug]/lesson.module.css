@@ -1,0 +1,27 @@
+.lesson {
+  max-width: 780px;
+  margin: -12px 0 22px;
+  padding: 0 18px;
+  color: #483963;
+  background: #f8f6ff;
+  border: 1px solid #e8e1fa;
+  border-radius: 16px;
+}
+.lesson summary {
+  color: var(--purple);
+  padding: 14px 0;
+  font-weight: 650;
+  cursor: pointer;
+}
+.lesson p {
+  margin: 0;
+  line-height: 1.65;
+}
+.lesson a {
+  display: inline-block;
+  color: var(--purple);
+  padding: 12px 0 16px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

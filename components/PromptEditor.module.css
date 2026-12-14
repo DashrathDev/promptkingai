@@ -1,0 +1,84 @@
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 4px 18px 0;
+}
+.tools button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--purple);
+  background: transparent;
+  border: 0;
+  padding: 0 3px;
+  min-height: 44px;
+  font: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+.tools button:hover {
+  text-decoration: underline;
+}
+.tools button:disabled {
+  color: #805264;
+  cursor: default;
+}
+.tools + div :global(.prompt-text) {
+  padding-top: 0;
+}
+.editor {
+  padding: 0 18px 18px;
+}
+.editor textarea {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  padding: 12px;
+  border: 1px solid #b6a3dc;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--deep);
+  background: white;
+}
+.editor textarea:focus {
+  outline: 2px solid var(--purple);
+  outline-offset: 1px;
+}
+.editor small {
+  display: block;
+  color: #635475;
+  font-size: 14px;
+  margin-top: 10px;
+}
+.editor summary {
+  padding-top: 12px;
+  color: var(--purple);
+  cursor: pointer;
+}
+.editor details div {
+  white-space: pre-wrap;
+  margin-top: 8px;
+  line-height: 1.55;
+}
+
+@media (max-width: 480px) {
+  div.variants {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    padding: 12px 10px 0;
+    gap: 5px;
+  }
+  div.variants button {
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+    padding: 6px 4px;
+    line-height: 1.2;
+    min-height: 44px;
+    border-radius: 16px;
+  }
+}

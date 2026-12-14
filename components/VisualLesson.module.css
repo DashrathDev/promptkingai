@@ -1,0 +1,35 @@
+.lesson {
+  scroll-margin-top: 110px;
+  margin: 32px 0;
+  border-block: 1px solid #ded6ec;
+  padding: 26px 0;
+}
+.lesson h2 {
+  margin: 8px 0 16px;
+  text-wrap: balance;
+}
+.lesson img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  margin-bottom: 18px;
+}
+.lesson details {
+  border-radius: 14px;
+  background: var(--wash);
+  padding: 0 16px;
+}
+.lesson summary {
+  padding: 16px 0;
+  font-weight: 600;
+  color: var(--purple);
+  cursor: pointer;
+}
+.lesson details[open] {
+  padding-bottom: 16px;
+}
+.lesson details p {
+  margin-top: 0;
+  font-size: 16px;
+}

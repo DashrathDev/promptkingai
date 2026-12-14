@@ -1,4 +1,7 @@
 export const dynamicParams = false;
+import Link from "next/link";
+import { lessons } from "@/data/category-lessons";
+import styles from "./lesson.module.css";
 import { notFound } from "next/navigation";
 import { categories } from "@/data/categories";
 import { listPrompts } from "@/lib/prompt-service";
@@ -20,16 +23,27 @@ export default async function Category({ params }) {
   const c = categories.find((c) => c.slug === slug);
   if (!c) notFound();
   const { items } = await listPrompts({ category: slug });
-  if(!items.length) notFound();
+  if (!items.length) notFound();
+  const lesson = lessons[slug];
+  const example = items.find((p) => p.id === lesson?.id);
   return (
     <div className="container page-section">
       <div className="page-heading">
-        <span className="eyebrow purple">EXPLORE YOUR AESTHETIC</span>
+        <span className="eyebrow purple">PHOTO LIBRARY</span>
         <h1>
           {c.name} photo prompts<span className="purple">.</span>
         </h1>
         <p>{c.description}</p>
       </div>
+      {example && (
+        <details className={styles.lesson}>
+          <summary>{lesson.heading}</summary>
+          <p>{lesson.lesson}</p>
+          <Link href={"/prompt/" + example.slug}>
+            Try both variations →
+          </Link>
+        </details>
+      )}
       <CategoryChips active={slug} />
       <PromptExplorer prompts={items} />
     </div>

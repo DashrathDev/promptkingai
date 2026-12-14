@@ -1,4 +1,5 @@
 export const dynamicParams = false;
+import VisualLesson from "@/components/VisualLesson";
 import AdScript from "@/components/AdScript";
 import Link from "next/link";
 import Image from "next/image";
@@ -212,6 +213,7 @@ export default async function Guide({ params }) {
           <p key={paragraph}>{formatted(paragraph)}</p>
         ))
       )}
+      <VisualLesson slug={slug} />
       {g.sections.map((section) => {
         const heading = Array.isArray(section) ? section[0] : section.heading;
         const content = Array.isArray(section) ? section[1] : section.content;
@@ -261,7 +263,7 @@ export default async function Guide({ params }) {
             <span>
               <strong>{example.title} →</strong>
               <br />
-              Study {exercise}. Change one detail and compare both versions.
+              {exercise}
             </span>
           </Link>
         </section>

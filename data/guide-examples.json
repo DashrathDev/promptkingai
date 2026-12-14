@@ -1,98 +1,98 @@
 {
   "astrophotography-night-sky-ai-photography-prompts": [
     "6aed942b176abafe76a8cef2",
-    "framing against a night sky"
+    "Turn the rooftop into a night-sky exercise. Replace the fireworks with a sparse band of stars above a dark skyline. Can you still see the edge of the roof without brightening the whole sky?"
   ],
   "food-gastronomy-ai-photography-prompts": [
-    "6988d11b78b6ef663470e892",
-    "tabletop composition"
+    "69184bbfa8c77f730e718f8e",
+    "Remove the neon sign and ask for one slice at plate height. Can you count the layers? Switch to an overhead view to see which details of the icing become clearer."
   ],
   "wildlife-nature-action-ai-photography-prompts": [
     "6ad0c4a5176abafe76a8c89e",
-    "subject separation with a large animal"
+    "Use the elephant scene to practise separating outlines. Put a sunlit strip of ground between the animal and the background crowd. Check whether the ears and trunk remain distinct at phone size."
   ],
   "high-fashion-editorial-runway-ai-photography-prompts": [
     "6a1981454bddd7066641da7a",
-    "poses in a fashion series"
+    "Give each frame a different job. Show the jacket from the front, the side seam in profile and the back as the model walks away. Does the sleeve length stay consistent?"
   ],
   "architectural-luxury-interior-ai-photography-prompts": [
     "6ad0c70b176abafe76a8c8a3",
-    "architectural lines in a palace"
+    "Remove the person from the palace scene for one pass. Centre the far doorway, keep the camera level and compare the columns on either side. Put the portrait back off the centre line."
   ],
   "automotive-supercar-ai-photography-prompts": [
     "6aad25ac22b4c61b66d707ed",
-    "overhead car framing"
+    "Try a pale reflection across the windscreen and a darker bonnet. Can you tell where the glass ends without adding a bright outline around the car?"
   ],
   "indian-bridal-wedding-ai-photography-prompts": [
-    "6ad31cdc176abafe76a8ca12",
-    "fine detail in embroidered fabric"
+    "699601a778b6ef663470e94b",
+    "Compare the edge of the necklace with the woven border below it. Move the border towards one shoulder so the smallest pendant sits against plain fabric."
   ],
   "commercial-product-ecommerce-ai-photography-prompts": [
     "6958961378b6ef663470e662",
-    "studio lighting on a single object"
+    "Treat one rose as the product. Replace the person with a single stem on warm grey paper, then move a large light from the front to the side. Look for a thin shadow between adjacent petals."
   ],
   "vintage-35mm-film-photography-kodak-portra-ai-prompts": [
     "6a7326236198af9fc6c811ba",
-    "vintage colour and styling"
+    "Keep the car blue and change only the colour treatment. Try warm highlights with neutral shadows. Check the white of the eyes and the paintwork for an unwanted yellow tint."
   ],
   "flux-1-schnell-vs-dev-best-prompts-settings": [
     "6ab2ae0a176abafe76a8c30c",
-    "skin in directional light"
+    "Run the same backlit portrait in both versions if you have access. Record the settings and elapsed time for each run. Zoom in on the scarf edge to compare fine strands against the sun."
   ],
   "camera-aperture-depth-of-field-bokeh-ai-prompts": [
     "6959e27278b6ef663470e67a",
-    "foreground blur"
+    "Replace the soft foreground with a row of sharply defined cosmos flowers beside the subject. Which version keeps the eyes easier to find at thumbnail size?"
   ],
   "night-street-cyberpunk-photography-ai-prompts": [
     "6a86d4a626d17bc559f66d24",
-    "colour separation at night"
+    "Switch off the phone flash in the prompt. Add a small neutral light near the mirror and leave the purple light behind the subject. Check for purple reflections on the teeth."
   ],
   "cinematic-couple-portrait-ai-prompts": [
     "698f645378b6ef663470e8c4",
-    "posing two people"
+    "Place each partner on a separate sofa cushion. Bring their shoulders together while leaving the hands on their own knees. Check that each sleeve leads to the right wrist."
   ],
   "professional-linkedin-corporate-headshot-ai-prompts": [
-    "6ab5158a176abafe76a8c39b",
-    "a relaxed seated portrait"
+    "6974afd678b6ef663470e7eb",
+    "Convert the meeting-room pose into a square profile photo. Crop below the shoulders and remove the sofa from view. Preview a circular crop and check the hairline and chin."
   ],
   "traditional-indian-festive-ai-photo-prompts": [
     "6aed9788176abafe76a8cef3",
-    "multiple light sources"
+    "Keep a single flame on the thali and let daylight from a doorway light the face. Look for detail in the embroidery and a warm reflection on the brass rim."
   ],
   "fix-ai-distortion-bad-hands-plastic-skin-prompts": [
     "6acb3f08176abafe76a8c693",
-    "consistency across a photo grid"
+    "Compare just two adjacent hairstyles first. Look for changes in the ears, brow line and skin texture. If they drift, reduce the grid to one head per image before assembling it."
   ],
   "mastering-studio-cinematic-lighting-ai-prompts": [
     "6ac887e1176abafe76a8c657",
-    "two-colour lighting"
+    "Leave the warm match light in place and move the blue light behind the head. Check whether the blue traces the hair without spilling across the nose."
   ],
   "midjourney-v6-vs-gemini-imagen-3-vs-flux-portrait-comparison": [
     "6ad31cdc176abafe76a8ca12",
-    "a fabric and portrait exercise"
+    "Give each tool the same reference if supported and record its version. Score the face, mehndi and saree border separately. Mark missing reference support so you can explain differences."
   ],
   "camera-lenses-focal-length-ai-photo-prompts": [
     "6aab8eac22b4c61b66d707b2",
-    "distance between subject and background"
+    "Step the camera back and use a longer lens description while keeping the jacket the same size in frame. Compare how much of each SUV is visible behind the shoulders."
   ],
   "ai-photo-prompt-camera-angles-framing": [
     "6aad25ac22b4c61b66d707ed",
-    "an overhead camera angle"
+    "Change the overhead view to bonnet height. Keep the person seated and compare how much of the windscreen and grille you can see. Which view makes the pose easier to read?"
   ],
   "keep-face-consistent-ai-photos": [
     "6acb3c27176abafe76a8c690",
-    "keeping one face across different looks"
+    "Select two haircuts with exposed temples. Cover the hair in each output and compare the brows, jawline and earlobes. If the face changes, simplify the hairstyle instruction."
   ],
   "how-to-use-ai-photo-prompts": [
     "6aed9973176abafe76a8cef5",
-    "using a reference portrait"
+    "Start with the seated pose and blue kurta. Add the lamp on the floor, then try the same lamp in cupped hands. Which version gives a clearer outline to each finger?"
   ],
   "cinematic-portrait-prompt-ideas": [
     "6aab86e422b4c61b66d707af",
-    "a backlit night scene"
+    "Place each headlight just outside the shoulders. Replace heavy glare with a fine rim of light on the jacket and check whether both eyes remain visible."
   ],
   "improve-an-ai-photo-prompt": [
     "6a477db34bddd7066641de09",
-    "changing the depth of mist"
+    "Replace thick fog throughout the forest with mist behind the second row of trees. Look for three distinct planes, with a sharp face, visible bark and distant soft foliage."
   ]
 }

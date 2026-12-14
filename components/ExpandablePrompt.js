@@ -1,7 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown, ChevronUp } from "lucide-react";
+import {
+  ChevronDown,
+  ChevronUp,
+  PencilLine,
+  RotateCcw,
+  Check,
+} from "lucide-react";
+import styles from "./PromptEditor.module.css";
 import CopyPrompt from "./CopyPrompt";
 
 export default function ExpandablePrompt({
@@ -11,7 +18,15 @@ export default function ExpandablePrompt({
   specs = {},
 }) {
   const [selected, select] = useState(0);
-  const text = selected === 0 ? promptText : variants[selected - 1].prompt;
+  const [editing, setEditing] = useState(false);
+  const [drafts, setDrafts] = useState({});
+  const variant = variants[selected - 1];
+  const original = variant?.prompt ?? promptText;
+  const text = drafts[selected] ?? original;
+  const changed = text !== original;
+  function update(value) {
+    setDrafts((prev) => ({ ...prev, [selected]: value }));
+  }
   const [expanded, setExpanded] = useState(false);
 
   // If text is short (< 300 characters), no need to collapse
@@ -21,14 +36,19 @@ export default function ExpandablePrompt({
     <div className="prompt-card-wrapper">
       <div className="prompt-card-header">
         <div className="prompt-card-title">
-          <span>AI PROMPT</span>
+          <span>{changed ? "YOUR EDIT" : "AI PROMPT"}</span>
         </div>
-        <CopyPrompt key={selected} text={text} copiedLabel="Copied!" />
+        <CopyPrompt
+          key={selected}
+          text={text}
+          label={changed ? "Copy edit" : "Copy Prompt"}
+          copiedLabel="Copied!"
+        />
       </div>
 
       {variants?.length > 0 && (
         <div
-          className="prompt-variants"
+          className={"prompt-variants " + styles.variants}
           aria-label="Prompt variations"
           role="group"
         >
@@ -38,6 +58,7 @@ export default function ExpandablePrompt({
               key={label}
               aria-pressed={selected === i}
               onClick={() => {
+                if (!text.trim()) update(original);
                 select(i);
                 setExpanded(false);
               }}
@@ -47,16 +68,58 @@ export default function ExpandablePrompt({
           ))}
         </div>
       )}
-      <div
-        className={`prompt-text-container ${
-          isLong && !expanded ? "collapsed" : "expanded"
-        }`}
-      >
-        <div className="prompt-text">{text}</div>
-        {isLong && !expanded && <div className="prompt-fade-overlay" />}
+      <div className={styles.tools}>
+        <button
+          type="button"
+          aria-expanded={editing}
+          disabled={editing && !text.trim()}
+          onClick={() => {
+            setEditing(!editing);
+            setExpanded(true);
+          }}
+        >
+          {editing ? <Check size={16} /> : <PencilLine size={16} />}
+          {editing ? "Done" : "Edit prompt"}
+        </button>
+        {changed && (
+          <button type="button" onClick={() => update(original)}>
+            <RotateCcw size={15} />
+            Reset
+          </button>
+        )}
       </div>
+      {editing ? (
+        <div key={selected} className={styles.editor}>
+          <textarea
+            aria-label="Edit prompt text"
+            rows={8}
+            value={text}
+            onChange={(e) => update(e.target.value)}
+          />
+          <small>
+            {text.trim()
+              ? "Copy your changes before leaving this page. Edits are temporary."
+              : "Enter some text or use Reset to restore this version."}
+          </small>
+          {changed && (
+            <details>
+              <summary>Compare with starting text</summary>
+              <div>{original}</div>
+            </details>
+          )}
+        </div>
+      ) : (
+        <div
+          className={`prompt-text-container ${
+            isLong && !expanded ? "collapsed" : "expanded"
+          }`}
+        >
+          <div className="prompt-text">{text}</div>
+          {isLong && !expanded && <div className="prompt-fade-overlay" />}
+        </div>
+      )}
 
-      {isLong && (
+      {!editing && isLong && (
         <div className="prompt-expand-bar">
           <button
             type="button"
@@ -80,35 +143,40 @@ export default function ExpandablePrompt({
       )}
 
       {/* Quick Specs Chips */}
-      {(reference ||
-        specs.aspectRatio ||
-        specs.camera ||
-        specs.lighting ||
-        specs.colorGrade) && (
-        <div className="prompt-specs-row">
-          {reference && <span className="spec-tag">Use a reference photo</span>}
-          {specs.aspectRatio && (
-            <span className="spec-tag">
-              <strong>Aspect Ratio:</strong> {specs.aspectRatio}
-            </span>
-          )}
-          {specs.camera && (
-            <span className="spec-tag">
-              <strong>Camera / Lens:</strong> {specs.camera}
-            </span>
-          )}
-          {specs.lighting && (
-            <span className="spec-tag">
-              <strong>Lighting:</strong> {specs.lighting}
-            </span>
-          )}
-          {specs.colorGrade && (
-            <span className="spec-tag">
-              <strong>Color Tone:</strong> {specs.colorGrade}
-            </span>
-          )}
-        </div>
-      )}
+      {!editing &&
+        !changed &&
+        selected === 0 &&
+        (reference ||
+          specs.aspectRatio ||
+          specs.camera ||
+          specs.lighting ||
+          specs.colorGrade) && (
+          <div className="prompt-specs-row">
+            {reference && (
+              <span className="spec-tag">Use a reference photo</span>
+            )}
+            {specs.aspectRatio && (
+              <span className="spec-tag">
+                <strong>Aspect Ratio:</strong> {specs.aspectRatio}
+              </span>
+            )}
+            {specs.camera && (
+              <span className="spec-tag">
+                <strong>Camera / Lens:</strong> {specs.camera}
+              </span>
+            )}
+            {specs.lighting && (
+              <span className="spec-tag">
+                <strong>Lighting:</strong> {specs.lighting}
+              </span>
+            )}
+            {specs.colorGrade && (
+              <span className="spec-tag">
+                <strong>Color Tone:</strong> {specs.colorGrade}
+              </span>
+            )}
+          </div>
+        )}
     </div>
   );
 }

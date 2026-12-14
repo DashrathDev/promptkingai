@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Copy, Check } from "lucide-react";
 
 export default function CopyPrompt({
@@ -8,18 +8,25 @@ export default function CopyPrompt({
   label = "Copy Prompt",
   copiedLabel = "Prompt Copied! ✨",
 }) {
-  const [copied, setCopied] = useState(false);
-  const [error, setError] = useState(false);
+  const [feedback, setFeedback] = useState(null);
+  const copied = feedback?.text === text && feedback.success;
+  const error = feedback?.text === text && !feedback.success;
+  useEffect(() => {
+    if (!feedback) return;
+    const timer = setTimeout(
+      () => setFeedback(null),
+      feedback.success ? 3000 : 4000,
+    );
+    return () => clearTimeout(timer);
+  }, [feedback]);
 
   async function copy() {
+    if (!text?.trim()) return;
     try {
       await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setError(false);
-      setTimeout(() => setCopied(false), 3000);
+      setFeedback({ text, success: true });
     } catch {
-      setError(true);
-      setTimeout(() => setError(false), 4000);
+      setFeedback({ text, success: false });
     }
   }
 
@@ -50,6 +57,7 @@ export default function CopyPrompt({
     <div className="copy-prompt-wrap">
       <button
         type="button"
+        disabled={!text?.trim()}
         className={`button copy-main-btn ${copied ? "copied" : ""}`}
         onClick={copy}
       >
@@ -58,7 +66,7 @@ export default function CopyPrompt({
       </button>
       <span className={error ? "copy-status" : "sr-only"} role="status">
         {error
-          ? "Clipboard unavailable. Expand the text and select it to copy."
+          ? "Clipboard unavailable. Select the text and copy it manually."
           : copied
             ? "Full prompt copied."
             : ""}
